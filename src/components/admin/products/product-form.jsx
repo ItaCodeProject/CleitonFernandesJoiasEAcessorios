@@ -17,6 +17,9 @@ import { DeleteProductButton } from "./delete-product-button";
 import { FormField, errorProps } from "./form-field";
 import { PhotoPicker } from "./photo-picker";
 
+/** Cartão do desktop (mesmo estilo que o formulário já tinha). */
+const cardDesktop = "lg:rounded-2xl lg:border lg:border-brand-ochre/40 lg:bg-card";
+
 /** Peça salva -> valores do formulário (preço "189,90", quantidade em texto). */
 function toFormValues(product) {
   if (!product) return {};
@@ -84,104 +87,116 @@ function ProductFormContent({ categories, product, onCreated }) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-1 flex-col lg:max-w-3xl lg:flex-none lg:rounded-2xl lg:border lg:border-brand-ochre/40 lg:bg-card lg:p-8"
+      className="flex flex-1 flex-col lg:max-w-5xl lg:flex-none"
     >
-      <div className="flex flex-1 flex-col gap-4 bg-card p-4 lg:p-0">
-        <PhotoPicker photos={photos} onChange={setPhotos} />
-
-        <FormField id="name" label="Nome da peça" error={fieldErrors.name}>
-          <Input
-            id="name"
-            name="name"
-            placeholder="Anel solitário prata 925"
-            defaultValue={values.name}
-            {...errorProps("name", fieldErrors.name)}
-          />
-        </FormField>
-
-        <div className="grid grid-cols-2 gap-3">
-          <FormField id="code" label="Código" error={fieldErrors.code}>
+      {/* Mobile: uma coluna (fotos, dados, publicar), como no Figma mobile.
+          Desktop: 2 cartões, dados à esquerda e Fotos + Publicar à direita (Figma "07 · Nova peça").
+          No mobile os cartões usam `contents`, e a ordem vem das classes `order-*`. */}
+      <div className="flex flex-1 flex-col gap-4 bg-card p-4 lg:grid lg:grid-cols-[minmax(0,1.75fr)_minmax(17rem,1fr)] lg:items-start lg:gap-5 lg:bg-transparent lg:p-0">
+        {/* Cartão da esquerda (desktop): dados da peça */}
+        <div className={cn("contents lg:flex lg:flex-col lg:gap-4 lg:p-6", cardDesktop)}>
+          <FormField id="name" label="Nome da peça" error={fieldErrors.name} className="order-2">
             <Input
-              id="code"
-              name="code"
-              placeholder="AN-0231"
-              autoCapitalize="characters"
-              defaultValue={values.code}
-              {...errorProps("code", fieldErrors.code)}
+              id="name"
+              name="name"
+              placeholder="Anel solitário prata 925"
+              defaultValue={values.name}
+              {...errorProps("name", fieldErrors.name)}
             />
           </FormField>
-          <FormField id="category" label="Categoria" error={fieldErrors.category}>
-            <NativeSelect
-              id="category"
-              name="category"
-              defaultValue={values.category ?? ""}
-              {...errorProps("category", fieldErrors.category)}
-            >
-              <option value="" disabled>
-                Escolha
-              </option>
-              {categories.map((category) => (
-                <option key={category} value={category}>
-                  {category}
+
+          <div className="order-2 grid grid-cols-2 gap-3">
+            <FormField id="code" label="Código" error={fieldErrors.code}>
+              <Input
+                id="code"
+                name="code"
+                placeholder="AN-0231"
+                autoCapitalize="characters"
+                defaultValue={values.code}
+                {...errorProps("code", fieldErrors.code)}
+              />
+            </FormField>
+            <FormField id="category" label="Categoria" error={fieldErrors.category}>
+              <NativeSelect
+                id="category"
+                name="category"
+                defaultValue={values.category ?? ""}
+                {...errorProps("category", fieldErrors.category)}
+              >
+                <option value="" disabled>
+                  Escolha
                 </option>
-              ))}
-            </NativeSelect>
-          </FormField>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <FormField id="price" label="Preço (R$)" error={fieldErrors.price}>
-            <Input
-              id="price"
-              name="price"
-              inputMode="decimal"
-              placeholder="189,90"
-              defaultValue={values.price}
-              {...errorProps("price", fieldErrors.price)}
-            />
-          </FormField>
-          <FormField id="quantity" label="Quantidade em estoque" error={fieldErrors.quantity}>
-            <Input
-              id="quantity"
-              name="quantity"
-              type="number"
-              inputMode="numeric"
-              min={0}
-              step={1}
-              placeholder="0"
-              defaultValue={values.quantity}
-              {...errorProps("quantity", fieldErrors.quantity)}
-            />
-          </FormField>
-        </div>
-
-        <FormField id="description" label="Descrição">
-          <Textarea
-            id="description"
-            name="description"
-            rows={3}
-            placeholder="Descreva material, tamanho e detalhes da peça"
-            defaultValue={values.description}
-          />
-        </FormField>
-
-        <div className="flex items-center justify-between gap-4 rounded-lg border border-input bg-background p-3.5">
-          <div>
-            <p id="published-label" className="text-sm font-semibold">
-              Publicar na loja
-            </p>
-            <p className="text-xs text-muted-foreground">Peças sem estoque aparecem como esgotadas</p>
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </NativeSelect>
+            </FormField>
           </div>
-          <Switch
-            name="published"
-            aria-labelledby="published-label"
-            defaultChecked={values.published ?? true}
-          />
+
+          <div className="order-2 grid grid-cols-2 gap-3">
+            <FormField id="price" label="Preço (R$)" error={fieldErrors.price}>
+              <Input
+                id="price"
+                name="price"
+                inputMode="decimal"
+                placeholder="189,90"
+                defaultValue={values.price}
+                {...errorProps("price", fieldErrors.price)}
+              />
+            </FormField>
+            <FormField id="quantity" label="Quantidade em estoque" error={fieldErrors.quantity}>
+              <Input
+                id="quantity"
+                name="quantity"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                step={1}
+                placeholder="0"
+                defaultValue={values.quantity}
+                {...errorProps("quantity", fieldErrors.quantity)}
+              />
+            </FormField>
+          </div>
+
+          <FormField id="description" label="Descrição" className="order-2">
+            <Textarea
+              id="description"
+              name="description"
+              rows={3}
+              placeholder="Descreva material, tamanho e detalhes da peça"
+              defaultValue={values.description}
+            />
+          </FormField>
+        </div>
+
+        {/* Cartão da direita (desktop): fotos + publicar */}
+        <div className={cn("contents lg:col-start-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-4 lg:p-6", cardDesktop)}>
+          <div className="order-1">
+            <PhotoPicker photos={photos} onChange={setPhotos} />
+          </div>
+
+          <div className="order-3 flex items-center justify-between gap-4 rounded-lg border border-input bg-background p-3.5">
+            <div>
+              <p id="published-label" className="text-sm font-semibold">
+                Publicar na loja
+              </p>
+              <p className="text-xs text-muted-foreground">Peças sem estoque aparecem como esgotadas</p>
+            </div>
+            <Switch
+              name="published"
+              aria-labelledby="published-label"
+              defaultChecked={values.published ?? true}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Mobile: ações fixas no rodapé. Desktop: botões no fim do cartão. */}
-      <div className="sticky bottom-0 z-30 grid grid-cols-2 gap-2.5 bg-background px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:static lg:flex lg:flex-row-reverse lg:justify-start lg:gap-3 lg:bg-transparent lg:px-0 lg:pt-8 lg:pb-0">
+      {/* Mobile: ações fixas no rodapé. Desktop: botões fora dos cartões, à direita;
+          na edição, Excluir fica à esquerda. */}
+      <div className="sticky bottom-0 z-30 grid grid-cols-2 gap-2.5 bg-background px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:static lg:flex lg:flex-row-reverse lg:justify-start lg:gap-3 lg:bg-transparent lg:px-0 lg:pt-6 lg:pb-0">
         <button
           type="submit"
           disabled={pending}

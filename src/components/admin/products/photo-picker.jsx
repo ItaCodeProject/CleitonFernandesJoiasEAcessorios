@@ -4,6 +4,9 @@ import { Camera, ImageIcon, X } from "lucide-react";
 
 const MAX_PHOTOS = 5;
 
+// Miniatura: 100px no celular; menor no cartão lateral do desktop para caberem 3 por linha.
+const tile = "size-[100px] shrink-0 lg:size-[66px] xl:size-[88px]";
+
 /**
  * Fotos da peça: botão "Adicionar" + miniaturas. `photos` é uma lista de URLs.
  * As fotos ficam no navegador (URL blob:), junto com a peça em memória.
@@ -28,8 +31,8 @@ export function PhotoPicker({ photos, onChange }) {
       <legend className="mb-2 text-sm font-semibold">Fotos da peça</legend>
       <div className="flex gap-2 overflow-x-auto pb-1">
         {photos.length < MAX_PHOTOS ? (
-          <label className="flex size-[100px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-brand-ochre bg-background text-xs font-medium transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-muted">
-            <Camera className="size-[26px]" strokeWidth={1.5} aria-hidden="true" />
+          <label className={`${tile} flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-brand-ochre bg-background text-xs font-medium transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-muted`}>
+            <Camera className="size-[26px] lg:size-5" strokeWidth={1.5} aria-hidden="true" />
             Adicionar
             <input
               type="file"
@@ -42,7 +45,7 @@ export function PhotoPicker({ photos, onChange }) {
         ) : null}
 
         {photos.map((url, index) => (
-          <div key={url} className="relative size-[100px] shrink-0 overflow-hidden rounded-lg bg-photo">
+          <div key={url} className={`${tile} relative overflow-hidden rounded-lg bg-photo`}>
             {/* eslint-disable-next-line @next/next/no-img-element -- prévia local (blob:) */}
             <img src={url} alt={`Foto ${index + 1}`} className="size-full object-cover" />
             <button
@@ -57,8 +60,8 @@ export function PhotoPicker({ photos, onChange }) {
         ))}
 
         {Array.from({ length: vazias }, (_, i) => (
-          <div key={i} aria-hidden="true" className="flex size-[100px] shrink-0 items-center justify-center rounded-lg bg-photo">
-            <ImageIcon className="size-9 text-brand-ochre" strokeWidth={1.5} />
+          <div key={i} aria-hidden="true" className={`${tile} flex items-center justify-center rounded-lg bg-photo`}>
+            <ImageIcon className="size-9 text-brand-ochre lg:size-7" strokeWidth={1.5} />
           </div>
         ))}
       </div>
