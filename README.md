@@ -57,6 +57,19 @@
 | `/admin/login`  | Página de login da área administrativa.            |
 | `/admin/stock`  | Área administrativa para gerenciamento do estoque. |
 
+## API da loja
+
+| Método | Rota                 | Descrição                                                                                   |
+| ------ | -------------------- | ------------------------------------------------------------------------------------------- |
+| `GET`  | `/api/products`      | Lista os produtos ativos. Parâmetros: `q`, `category`, `sort` (`recent`, `price-asc`, `price-desc`, `name`), `page` e `pageSize`. |
+| `GET`  | `/api/products/[id]` | Detalhes de um produto ativo.                                                               |
+| `GET`  | `/api/categories`    | Categorias com produtos ativos.                                                             |
+| `POST` | `/api/orders`        | Registra o pedido como `pendente` e retorna o link do WhatsApp com o pedido preenchido.     |
+
+Os preços são inteiros em centavos (`18990` = R$ 189,90).
+
+O carrinho fica no navegador e é usado pelo hook `useCart` (`src/lib/store/use-cart.js`), que expõe `items`, `count`, `subtotal`, `add`, `update`, `remove`, `clear` e `checkout`. Depois do `checkout`, basta abrir o `whatsappUrl` retornado.
+
 ## Instalação e execução
 
 ### Pré-requisitos
@@ -86,6 +99,15 @@ dados.
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 DATABASE_URL=
+WHATSAPP_NUMBER=
+```
+
+`WHATSAPP_NUMBER` é o número da loja que recebe os pedidos, com DDI e DDD (ex.: `5533999999999`).
+
+Para criar as tabelas no banco:
+
+```bash
+npx drizzle-kit push
 ```
 
 > Solicite os valores das variáveis ao
