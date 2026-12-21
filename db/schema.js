@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
   pgTable,
   pgEnum,
@@ -10,10 +10,8 @@ import {
   timestamp,
   index,
   uniqueIndex,
-  relations,
 } from "drizzle-orm/pg-core";
 
-/*--------------------------Order status--------------------------*/
 export const orderStatus = pgEnum(
   "order_status",
   [
@@ -24,7 +22,6 @@ export const orderStatus = pgEnum(
   ]
 );
 
-/*--------------------------Products--------------------------*/
 export const products = pgTable(
   "products",
   {
@@ -78,7 +75,6 @@ export const products = pgTable(
   ]
 );
 
-/*--------------------------Orders--------------------------*/
 export const orders = pgTable(
   "orders",
   {
@@ -87,7 +83,7 @@ export const orders = pgTable(
       .defaultRandom(),
     status: orderStatus("status")
       .notNull()
-      .default("pending"),
+      .default("pendente"),
     total: integer("total").notNull(),
     customerName: text(
       "customer_name"
@@ -116,7 +112,6 @@ export const orders = pgTable(
   ]
 );
 
-/*--------------------------Itens order--------------------------*/
 export const orderItems = pgTable(
   "order_items",
   {
@@ -149,7 +144,6 @@ export const orderItems = pgTable(
   ]
 );
 
-/*--------------------------Relations--------------------------*/
 export const productsRelations = relations(
   products,
   ({ many }) => ({
