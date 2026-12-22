@@ -5,12 +5,14 @@ import { redirect } from "next/navigation";
 
 import { getProductById, getStockCategories } from "@/lib/admin/stock-service";
 import { validateProduct } from "@/lib/admin/product-rules";
+import { requireAdmin } from "@/lib/supabase/auth";
 
 /**
  * Cadastra uma peça (usado com useActionState).
  * Retorna { values, fieldErrors } quando algo está errado, para a tela exibir.
  */
 export async function createProduct(_prevState, formData) {
+  await requireAdmin();
   const categories = await getStockCategories();
   const { values, fieldErrors, data } = validateProduct(formData, categories);
 
@@ -29,6 +31,7 @@ export async function createProduct(_prevState, formData) {
  * O id vem "amarrado" pela tela: updateProduct.bind(null, id).
  */
 export async function updateProduct(id, _prevState, formData) {
+  await requireAdmin();
   const categories = await getStockCategories();
   const { values, fieldErrors, data } = validateProduct(formData, categories);
 
@@ -52,6 +55,7 @@ export async function updateProduct(id, _prevState, formData) {
  * Retorna { error } quando não consegue excluir.
  */
 export async function deleteProduct(id) {
+  await requireAdmin();
   const product = await getProductById(id);
   if (!product) return { error: "Esta peça não existe mais." };
 

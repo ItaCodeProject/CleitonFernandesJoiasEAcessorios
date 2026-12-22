@@ -117,13 +117,6 @@ export function LoginForm() {
             "Entrar"
           )}
         </Button>
-
-        {process.env.NODE_ENV !== "production" ? (
-          <p className="rounded-lg border border-dashed border-brand-ochre px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
-            <strong className="font-semibold">Login de teste (mock):</strong>{" "}
-            admin@cleitonfernandes.com.br / joias123
-          </p>
-        ) : null}
       </form>
     </div>
   );
