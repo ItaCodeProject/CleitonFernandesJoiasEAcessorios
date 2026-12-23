@@ -2,20 +2,22 @@
 
 import { createContext, useContext, useMemo, useState } from "react";
 
-import { mockStockItems } from "@/lib/admin/mock-stock";
+import mockProducts from "@/lib/admin/products.json";
 
 const ProductsStoreContext = createContext(null);
 
-/**
- * Peças guardadas em memória no navegador, iniciadas com os dados de mock-stock.js.
- * Cadastrar, editar e excluir alteram só este estado.
- *
- * TODO(drizzle): trocar por leitura no servidor
- * (stock-service.js) + as server actions de products/actions.js.
- */
+/** Libera da memória as fotos de `images` que não estão em `keep`. */
+export function releasePhotos(images, keep = []) {
+  for (const url of images ?? []) {
+    if (url.startsWith("blob:") && !keep.includes(url)) URL.revokeObjectURL(url);
+  }
+}
+
+/** Guarda as peças em memória no navegador. */
+// TODO: ler e salvar no banco.
 export function ProductsStoreProvider({ children }) {
-  const [items, setItems] = useState(() => mockStockItems.map((item) => ({ ...item })));
-  // Aviso mostrado no estoque depois de salvar/excluir ("Peça salva.").
+  const [items, setItems] = useState(mockProducts);
+  // Aviso mostrado no estoque depois de salvar ou excluir.
   const [notice, setNotice] = useState(null);
 
   const value = useMemo(() => {
@@ -28,18 +30,20 @@ export function ProductsStoreProvider({ children }) {
 
       getById: (id) => items.find((item) => item.id === String(id)) ?? null,
 
-      /** Já existe OUTRA peça com esse código? */
+      /** Verifica se outra peça já usa o código. */
       isCodeTaken: (code, exceptId) =>
         items.some((item) => item.code === code && item.id !== String(exceptId ?? "")),
 
       add(data) {
-        const product = { ...data, id: crypto.randomUUID(), version: Date.now() };
+        const now = Date.now();
+        // Gera um id temporário para a peça.
+        const product = { ...data, id: `nova-${now}`, version: now };
         setItems((current) => [product, ...current]);
         flash(`Peça "${product.name}" cadastrada.`);
-        return product;
       },
 
       update(id, data) {
+        releasePhotos(items.find((item) => item.id === String(id))?.images, data.images);
         setItems((current) =>
           current.map((item) => (item.id === String(id) ? { ...item, ...data, id: item.id, version: Date.now() } : item))
         );
@@ -49,7 +53,9 @@ export function ProductsStoreProvider({ children }) {
       remove(id) {
         const product = items.find((item) => item.id === String(id));
         setItems((current) => current.filter((item) => item.id !== String(id)));
-        if (product) flash(`Peça "${product.name}" excluída.`);
+        if (!product) return;
+        releasePhotos(product.images);
+        flash(`Peça "${product.name}" excluída.`);
       },
     };
   }, [items, notice]);

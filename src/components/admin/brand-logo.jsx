@@ -7,11 +7,7 @@ const sizes = {
   lg: { gem: "size-7", name: "text-6xl", serifName: "text-5xl", tag: "text-xs" },
 };
 
-/**
- * Logo da marca montada com texto (placeholder até o arquivo oficial da logo).
- * - variant "script": assinatura manuscrita (versão desktop/sidebar)
- * - variant "serif": itálico Playfair (versão do login mobile)
- */
+/** Logo da marca em texto, nas variantes manuscrita (script) e itálica (serif). */
 export function BrandLogo({ variant = "script", size = "md", className }) {
   const s = sizes[size];
   return (

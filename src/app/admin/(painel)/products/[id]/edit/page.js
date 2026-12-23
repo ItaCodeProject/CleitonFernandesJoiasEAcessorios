@@ -2,15 +2,14 @@ import { Suspense } from "react";
 
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { EditProductScreen } from "@/components/admin/products/edit-product-screen";
-import { getStockCategories } from "@/lib/admin/stock-service";
+import { PRODUCT_CATEGORIES } from "@/lib/admin/stock-constants";
 
 export const metadata = { title: "Editar peça" };
 
-// A peça vem do estado em memória do navegador (EditProductScreen).
-// TODO(drizzle): buscar com getProductById(id) aqui no servidor e chamar notFound() se não existir.
+// TODO: buscar a peça no banco.
 async function Form({ params }) {
-  const [{ id }, categories] = await Promise.all([params, getStockCategories()]);
-  return <EditProductScreen key={id} id={id} categories={categories} />;
+  const { id } = await params;
+  return <EditProductScreen key={id} id={id} categories={PRODUCT_CATEGORIES} />;
 }
 
 export default function EditProduct({ params }) {

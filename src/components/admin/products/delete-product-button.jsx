@@ -16,11 +16,8 @@ import {
 import { cn } from "@/lib/utils";
 import { buttonBase } from "./button-styles";
 
-/**
- * Botão "Excluir peça" + caixa de confirmação.
- * Remove do estado em memória (products-store).
- * TODO(drizzle): chamar a server action deleteProduct(product.id) de products/actions.js.
- */
+/** Botão de excluir peça com caixa de confirmação. */
+// TODO: excluir a peça no banco.
 export function DeleteProductButton({ product, className }) {
   const router = useRouter();
   const store = useProductsStore();
@@ -65,7 +62,7 @@ export function DeleteProductButton({ product, className }) {
       <AlertDialogContent>
         <AlertDialogTitle>Excluir peça?</AlertDialogTitle>
         <AlertDialogDescription>
-          A peça <strong className="font-semibold text-foreground">{product.name}</strong>{" "}
+          A peça <strong className="font-semibold wrap-anywhere text-foreground">{product.name}</strong>{" "}
           <span className="whitespace-nowrap">(Cód. {product.code})</span> será removida do estoque e da loja. Essa ação não pode ser desfeita.
         </AlertDialogDescription>
 
