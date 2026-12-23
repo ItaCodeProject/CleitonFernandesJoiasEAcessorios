@@ -26,7 +26,7 @@ function SheetTitle({ className, ...props }) {
   );
 }
 
-/** Painel deslizante que abre pela esquerda (usado no menu mobile do admin). */
+/** Painel deslizante que abre pela esquerda. */
 function SheetContent({ className, children, closeLabel = "Fechar menu", ...props }) {
   return (
     <SheetPrimitive.Portal>

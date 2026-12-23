@@ -1,10 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Cabeçalho das páginas do painel.
- * No desktop mostra o título e as ações (`children`); no mobile o título já
- * está na barra superior, então aqui ele fica só para leitores de tela.
- */
+/** Cabeçalho das páginas do painel, com título e ações (`children`). */
 export function AdminPageHeader({ title, children, className }) {
   return (
     <div className={cn("flex items-end justify-between gap-4", className)}>

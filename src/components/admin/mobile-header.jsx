@@ -3,22 +3,33 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, MenuIcon, SearchIcon, XIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { AdminNav } from "./admin-nav";
 import { BrandLogo } from "./brand-logo";
 import { LogoutButton } from "./logout-button";
 import { useAdminSearch } from "./admin-search";
-import { getPageTitle, getSubPage, isSearchable } from "./nav";
+import { getPageTitle, getSearchLabel, getSubPage } from "./nav";
 
-/** Barra superior + menu em drawer. Só aparece abaixo de lg. */
+/** Barra superior e menu lateral do mobile. */
 export function MobileHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
   const { open: searchOpen, setOpen: setSearchOpen } = useAdminSearch();
-  const searchable = isSearchable(pathname);
+  const searchLabel = getSearchLabel(pathname);
   const subPage = getSubPage(pathname);
+
+  function toggleSearch() {
+    setSearchOpen(!searchOpen);
+    // Limpa o texto buscado ao fechar a busca.
+    const params = new URLSearchParams(window.location.search);
+    if (!searchOpen || !params.has("q")) return;
+    params.delete("q");
+    params.delete("page");
+    router.replace(params.size ? `${pathname}?${params}` : pathname, { scroll: false });
+  }
 
   return (
     <header className="sticky top-0 z-40 bg-brand-charcoal pt-[env(safe-area-inset-top)] text-brand-linen lg:hidden">
@@ -62,11 +73,11 @@ export function MobileHeader() {
             {getPageTitle(pathname)}
           </p>
         </div>
-        {searchable ? (
+        {searchLabel ? (
           <button
             type="button"
-            onClick={() => setSearchOpen(!searchOpen)}
-            aria-label={searchOpen ? "Fechar busca" : "Buscar peças"}
+            onClick={toggleSearch}
+            aria-label={searchOpen ? "Fechar busca" : searchLabel}
             aria-expanded={searchOpen}
             className="inline-flex size-11 items-center justify-center rounded-lg text-white transition-colors outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-brand-yellow"
           >

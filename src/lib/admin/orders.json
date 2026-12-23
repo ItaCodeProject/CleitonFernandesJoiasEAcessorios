@@ -1,0 +1,251 @@
+[
+  {
+    "id": "7c1e4a90-0000-4000-8000-000000000001",
+    "status": "pendente",
+    "total": 24980,
+    "customerName": "Ana Beatriz Souza",
+    "customerPhone": "33900000001",
+    "shippingAddress": "Rua das Flores, 120, Centro, Itanhomi - MG",
+    "notes": "Embrulhar para presente.",
+    "createdAt": "2026-12-22T13:40:00Z",
+    "updatedAt": "2026-12-22T13:40:00Z",
+    "items": [
+      {
+        "id": "c1000001-0000-4000-8000-000000000001",
+        "productId": "a1000001-0000-4000-8000-000000000001",
+        "productName": "Anel Clássico Dourado (PRD-0001)",
+        "unitPrice": 8990,
+        "quantity": 1
+      },
+      {
+        "id": "c1000001-0000-4000-8000-000000000002",
+        "productId": "a1000004-0000-4000-8000-000000000004",
+        "productName": "Colar Ponto de Luz (PRD-0004)",
+        "unitPrice": 15990,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "2f9b63d1-0000-4000-8000-000000000002",
+    "status": "pendente",
+    "total": 18990,
+    "customerName": "Marcos Vinícius Lima",
+    "customerPhone": "33900000002",
+    "shippingAddress": null,
+    "notes": null,
+    "createdAt": "2026-12-21T18:15:00Z",
+    "updatedAt": "2026-12-21T18:15:00Z",
+    "items": [
+      {
+        "id": "c1000002-0000-4000-8000-000000000001",
+        "productId": "a1000003-0000-4000-8000-000000000003",
+        "productName": "Pulseira Imperador (PRD-0003)",
+        "unitPrice": 18990,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "b84d07e2-0000-4000-8000-000000000003",
+    "status": "pago",
+    "total": 32970,
+    "customerName": "Juliana Ferreira",
+    "customerPhone": "33900000003",
+    "shippingAddress": "Av. Brasil, 45, Governador Valadares - MG",
+    "notes": "Entregar depois das 18h.",
+    "createdAt": "2026-12-20T20:05:00Z",
+    "updatedAt": "2026-12-20T20:05:00Z",
+    "items": [
+      {
+        "id": "c1000003-0000-4000-8000-000000000001",
+        "productId": "a1000002-0000-4000-8000-000000000002",
+        "productName": "Brinco Argola Dourada (PRD-0002)",
+        "unitPrice": 12990,
+        "quantity": 2
+      },
+      {
+        "id": "c1000003-0000-4000-8000-000000000002",
+        "productId": "a1000009-0000-4000-8000-000000000009",
+        "productName": "Pingente Coração (PRD-0009)",
+        "unitPrice": 6990,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "51a6c8f3-0000-4000-8000-000000000004",
+    "status": "entregue",
+    "total": 23980,
+    "customerName": "Carla Menezes",
+    "customerPhone": "33900000004",
+    "shippingAddress": "Rua São José, 310, Itanhomi - MG",
+    "notes": null,
+    "createdAt": "2026-12-18T14:30:00Z",
+    "updatedAt": "2026-12-18T14:30:00Z",
+    "items": [
+      {
+        "id": "c1000004-0000-4000-8000-000000000001",
+        "productId": "a1000008-0000-4000-8000-000000000008",
+        "productName": "Colar Redondo Cravejado (PRD-0008)",
+        "unitPrice": 17990,
+        "quantity": 1
+      },
+      {
+        "id": "c1000004-0000-4000-8000-000000000002",
+        "productId": "a1000010-0000-4000-8000-000000000010",
+        "productName": "Brinco Ponto de Luz (PRD-0010)",
+        "unitPrice": 5990,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "e03f7b14-0000-4000-8000-000000000005",
+    "status": "cancelado",
+    "total": 13990,
+    "customerName": "Rafael Duarte",
+    "customerPhone": "33900000005",
+    "shippingAddress": null,
+    "notes": "Cliente desistiu da compra.",
+    "createdAt": "2026-12-16T12:10:00Z",
+    "updatedAt": "2026-12-16T12:10:00Z",
+    "items": [
+      {
+        "id": "c1000005-0000-4000-8000-000000000001",
+        "productId": "a1000005-0000-4000-8000-000000000005",
+        "productName": "Brinco Argola Cravejada (PRD-0005)",
+        "unitPrice": 13990,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "96d25ac5-0000-4000-8000-000000000006",
+    "status": "entregue",
+    "total": 17970,
+    "customerName": "Patrícia Gomes",
+    "customerPhone": null,
+    "shippingAddress": null,
+    "notes": "Retirou na loja.",
+    "createdAt": "2026-12-10T17:45:00Z",
+    "updatedAt": "2026-12-10T17:45:00Z",
+    "items": [
+      {
+        "id": "c1000006-0000-4000-8000-000000000001",
+        "productId": "a1000010-0000-4000-8000-000000000010",
+        "productName": "Brinco Ponto de Luz (PRD-0010)",
+        "unitPrice": 5990,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": "3ab8e156-0000-4000-8000-000000000007",
+    "status": "pago",
+    "total": 33970,
+    "customerName": "Lucas Andrade",
+    "customerPhone": "33900000007",
+    "shippingAddress": "Rua Minas Gerais, 88, Conselheiro Pena - MG",
+    "notes": null,
+    "createdAt": "2026-12-04T15:20:00Z",
+    "updatedAt": "2026-12-04T15:20:00Z",
+    "items": [
+      {
+        "id": "c1000007-0000-4000-8000-000000000001",
+        "productId": "a1000004-0000-4000-8000-000000000004",
+        "productName": "Colar Ponto de Luz (PRD-0004)",
+        "unitPrice": 15990,
+        "quantity": 1
+      },
+      {
+        "id": "c1000007-0000-4000-8000-000000000002",
+        "productId": "a1000006-0000-4000-8000-000000000006",
+        "productName": "Tornozeleira Três Esferas (PRD-0006)",
+        "unitPrice": 7990,
+        "quantity": 1
+      },
+      {
+        "id": "c1000007-0000-4000-8000-000000000003",
+        "productId": "a1000007-0000-4000-8000-000000000007",
+        "productName": "Pulseira Rabo de Rato (PRD-0007)",
+        "unitPrice": 9990,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "d47190b7-0000-4000-8000-000000000008",
+    "status": "entregue",
+    "total": 27980,
+    "customerName": "Fernanda Rocha",
+    "customerPhone": "33900000008",
+    "shippingAddress": "Rua do Comércio, 12, Itanhomi - MG",
+    "notes": null,
+    "createdAt": "2026-11-26T19:00:00Z",
+    "updatedAt": "2026-11-26T19:00:00Z",
+    "items": [
+      {
+        "id": "c1000008-0000-4000-8000-000000000001",
+        "productId": "a1000003-0000-4000-8000-000000000003",
+        "productName": "Pulseira Imperador (PRD-0003)",
+        "unitPrice": 18990,
+        "quantity": 1
+      },
+      {
+        "id": "c1000008-0000-4000-8000-000000000002",
+        "productId": "a1000001-0000-4000-8000-000000000001",
+        "productName": "Anel Clássico Dourado (PRD-0001)",
+        "unitPrice": 8990,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "08ce5f68-0000-4000-8000-000000000009",
+    "status": "entregue",
+    "total": 18980,
+    "customerName": "Tatiane Alves",
+    "customerPhone": "33900000009",
+    "shippingAddress": null,
+    "notes": "Retirou na loja.",
+    "createdAt": "2026-11-12T13:00:00Z",
+    "updatedAt": "2026-11-12T13:00:00Z",
+    "items": [
+      {
+        "id": "c1000009-0000-4000-8000-000000000001",
+        "productId": "a1000002-0000-4000-8000-000000000002",
+        "productName": "Brinco Argola Dourada (PRD-0002)",
+        "unitPrice": 12990,
+        "quantity": 1
+      },
+      {
+        "id": "c1000009-0000-4000-8000-000000000002",
+        "productId": "a1000010-0000-4000-8000-000000000010",
+        "productName": "Brinco Ponto de Luz (PRD-0010)",
+        "unitPrice": 5990,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "6f32d9a9-0000-4000-8000-000000000010",
+    "status": "entregue",
+    "total": 17990,
+    "customerName": "Eduardo Martins",
+    "customerPhone": "33900000010",
+    "shippingAddress": "Av. JK, 500, Governador Valadares - MG",
+    "notes": null,
+    "createdAt": "2026-10-21T16:35:00Z",
+    "updatedAt": "2026-10-21T16:35:00Z",
+    "items": [
+      {
+        "id": "c1000010-0000-4000-8000-000000000001",
+        "productId": "a1000008-0000-4000-8000-000000000008",
+        "productName": "Colar Redondo Cravejado (PRD-0008)",
+        "unitPrice": 17990,
+        "quantity": 1
+      }
+    ]
+  }
+]

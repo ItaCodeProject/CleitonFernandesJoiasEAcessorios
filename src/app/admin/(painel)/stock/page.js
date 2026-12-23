@@ -6,13 +6,9 @@ import { StockFilters } from "@/components/admin/stock/stock-filters";
 import { StockResults } from "@/components/admin/stock/stock-results";
 import { StockSummary } from "@/components/admin/stock/stock-summary";
 import { StockNotice } from "@/components/admin/stock/stock-notice";
-import { getStockCategories } from "@/lib/admin/stock-service";
+import { PRODUCT_CATEGORIES } from "@/lib/admin/stock-constants";
 
 export const metadata = { title: "Estoque" };
-
-async function Filters() {
-  return <StockFilters categories={await getStockCategories()} />;
-}
 
 export default function Stock() {
   return (
@@ -29,7 +25,7 @@ export default function Stock() {
       <StockSummary />
 
       <Suspense fallback={null}>
-        <Filters />
+        <StockFilters categories={PRODUCT_CATEGORIES} />
       </Suspense>
 
       <Suspense fallback={<div className="flex-1 bg-card" aria-busy="true" />}>
