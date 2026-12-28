@@ -1,6 +1,7 @@
 import { InstagramIcon, WhatsAppIcon } from "@/components/store/brand-icons";
 import { StoreLogo } from "@/components/store/store-logo";
 import { CITY, getWhatsAppUrl, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/store/contact";
+import { getStoreWhatsappNumber } from "@/lib/store/whatsapp";
 
 const linkClassName =
   "inline-flex items-center gap-2 rounded outline-none hover:text-brand-yellow focus-visible:ring-2 focus-visible:ring-brand-yellow";
@@ -20,7 +21,10 @@ export function StoreFooter() {
             {INSTAGRAM_HANDLE}
           </a>
           <a
-            href={getWhatsAppUrl("Olá! Vim pelo site e gostaria de um atendimento.")}
+            href={getWhatsAppUrl(
+              "Olá! Vim pelo site e gostaria de um atendimento.",
+              getStoreWhatsappNumber()
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className={linkClassName}
