@@ -3,21 +3,31 @@ import { Suspense } from "react";
 import { CatalogView } from "@/components/store/catalog-view";
 import { StoreFooter } from "@/components/store/store-footer";
 import { StoreHeader } from "@/components/store/store-header";
-import { getInitialFilters } from "@/lib/store/catalog";
+import { ALL_CATEGORIES, getInitialFilters } from "@/lib/store/catalog";
 import { getCatalogProducts, getWhatsappNumber } from "@/lib/store/storefront";
 
 export const metadata = { title: "Catálogo | Cleiton Fernandes" };
 
 async function CatalogContent({ searchParams }) {
   // Lê o endereço antes do banco: assim a consulta acontece a cada visita, e não no build.
-  const initialFilters = getInitialFilters(await searchParams);
+  const params = await searchParams;
   const products = await getCatalogProducts();
+  const categories = [
+    ALL_CATEGORIES,
+    ...new Set(
+      products
+        .map((product) => String(product.category ?? "").trim())
+        .filter(Boolean)
+    ),
+  ].sort((a, b) => (a === ALL_CATEGORIES ? -1 : b === ALL_CATEGORIES ? 1 : a.localeCompare(b, "pt-BR")));
+  const initialFilters = getInitialFilters(params, categories);
 
   return (
     <CatalogView
       // Recria os filtros quando a busca ou a categoria do endereço mudam.
       key={`${initialFilters.search}|${initialFilters.category}`}
       products={products}
+      categories={categories}
       initialFilters={initialFilters}
       whatsappNumber={getWhatsappNumber()}
     />

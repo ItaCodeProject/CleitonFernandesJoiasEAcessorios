@@ -42,7 +42,7 @@ export function getPriceBounds(products) {
 }
 
 /** Filtros iniciais a partir do endereço: /catalog?q=anel&category=Anéis */
-export function getInitialFilters(searchParams = {}) {
+export function getInitialFilters(searchParams = {}, categories = CATEGORIES) {
   const read = (key) => {
     const value = searchParams[key];
     return String((Array.isArray(value) ? value[0] : value) ?? "").trim();
@@ -51,7 +51,7 @@ export function getInitialFilters(searchParams = {}) {
   return {
     ...INITIAL_FILTERS,
     search: read("q").slice(0, 100),
-    category: CATEGORIES.includes(category) ? category : ALL_CATEGORIES,
+    category: categories.includes(category) ? category : ALL_CATEGORIES,
   };
 }
 

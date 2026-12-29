@@ -6,6 +6,24 @@ const thumbClassName =
 const inputClassName =
   "h-9 w-full min-w-0 [appearance:textfield] rounded-lg border border-brand-ochre/40 bg-brand-linen px-2 text-sm shadow-[0_0_6px_rgb(167_131_91/0.5)] outline-none placeholder:text-charcoal-mid focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-inner-spin-button]:appearance-none";
 
+/** Mostra o valor em reais com duas casas: 50 -> "50,00". */
+function formatCurrency(value) {
+  if (value === "") return "";
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "";
+  return number.toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+/** Máscara de dinheiro: os dígitos digitados viram centavos. */
+function maskCurrencyInput(rawValue) {
+  const digits = rawValue.replace(/\D/g, "");
+  if (!digits) return "";
+  return String(Number(digits) / 100);
+}
+
 /** Faixa de preço: dois controles deslizantes e os campos Mínimo e Máximo. */
 export function PriceRange({ bounds, minPrice, maxPrice, onChange }) {
   const clamp = (value) => Math.min(Math.max(value, bounds.min), bounds.max);
@@ -42,23 +60,25 @@ export function PriceRange({ bounds, minPrice, maxPrice, onChange }) {
       </div>
       <div className="mt-2 grid grid-cols-2 gap-2.5">
         <input
-          type="number"
-          inputMode="numeric"
-          min="0"
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
           aria-label="Preço mínimo em reais"
           placeholder="Mínimo:"
-          value={minPrice}
-          onChange={(event) => onChange({ minPrice: event.target.value })}
+          value={formatCurrency(minPrice)}
+          onFocus={(event) => event.target.select()}
+          onChange={(event) => onChange({ minPrice: maskCurrencyInput(event.target.value) })}
           className={inputClassName}
         />
         <input
-          type="number"
-          inputMode="numeric"
-          min="0"
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
           aria-label="Preço máximo em reais"
           placeholder="Máximo:"
-          value={maxPrice}
-          onChange={(event) => onChange({ maxPrice: event.target.value })}
+          value={formatCurrency(maxPrice)}
+          onFocus={(event) => event.target.select()}
+          onChange={(event) => onChange({ maxPrice: maskCurrencyInput(event.target.value) })}
           className={inputClassName}
         />
       </div>

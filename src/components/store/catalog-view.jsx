@@ -7,6 +7,7 @@ import { CatalogFilters, CategoryChips } from "@/components/store/catalog-filter
 import { CatalogPagination } from "@/components/store/catalog-pagination";
 import { ProductCard } from "@/components/store/product-card";
 import {
+  CATEGORIES,
   filterProducts,
   getPriceBounds,
   INITIAL_FILTERS,
@@ -17,7 +18,12 @@ import {
 const toolbarButtonClassName =
   "h-9 rounded-lg bg-brand-ochre text-sm font-medium shadow-[0_0_6px_rgb(167_131_91/0.7)] outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-export function CatalogView({ products, initialFilters = INITIAL_FILTERS, whatsappNumber }) {
+export function CatalogView({
+  products,
+  categories = CATEGORIES,
+  initialFilters = INITIAL_FILTERS,
+  whatsappNumber,
+}) {
   const [filters, setFilters] = useState(initialFilters);
   const [page, setPage] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -58,6 +64,7 @@ export function CatalogView({ products, initialFilters = INITIAL_FILTERS, whatsa
       </div>
 
       <CategoryChips
+        categories={categories}
         value={filters.category}
         onChange={(category) => updateFilters({ category })}
       />
@@ -106,6 +113,7 @@ export function CatalogView({ products, initialFilters = INITIAL_FILTERS, whatsa
           id="filtros-catalogo"
           open={filtersOpen}
           filters={filters}
+          categories={categories}
           bounds={bounds}
           onChange={updateFilters}
         />

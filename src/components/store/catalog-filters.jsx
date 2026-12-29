@@ -7,14 +7,14 @@ import { cn } from "@/lib/utils";
 const titleClassName = "text-2xl font-bold text-brand-ochre lg:text-[2rem] lg:leading-tight";
 
 /** Categorias em faixa horizontal (celular e tablet). */
-export function CategoryChips({ value, onChange }) {
+export function CategoryChips({ categories = CATEGORIES, value, onChange }) {
   return (
     <div
       role="group"
       aria-label="Categoria"
       className="flex gap-2 overflow-x-auto px-4 py-4 [scrollbar-width:none] lg:hidden"
     >
-      {CATEGORIES.map((category) => (
+      {categories.map((category) => (
         <button
           key={category}
           type="button"
@@ -38,7 +38,14 @@ export function CategoryChips({ value, onChange }) {
  * Painel de filtros. No desktop é a coluna lateral, sempre visível;
  * no celular abre pelo botão "Filtrar" e não repete as categorias.
  */
-export function CatalogFilters({ id, open, filters, bounds, onChange }) {
+export function CatalogFilters({
+  id,
+  open,
+  filters,
+  categories = CATEGORIES,
+  bounds,
+  onChange,
+}) {
   function toggleMaterial(material) {
     const materials = filters.materials.includes(material)
       ? filters.materials.filter((item) => item !== material)
@@ -58,7 +65,7 @@ export function CatalogFilters({ id, open, filters, bounds, onChange }) {
       <section className="mb-8 hidden border-b border-brand-ochre pb-2 lg:block">
         <h2 className={cn(titleClassName, "text-center")}>Categoria</h2>
         <div className="mt-2 flex flex-col gap-2">
-          {CATEGORIES.map((category) => (
+          {categories.map((category) => (
             <button
               key={category}
               type="button"

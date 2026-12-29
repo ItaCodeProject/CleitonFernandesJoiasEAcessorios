@@ -58,7 +58,7 @@ export function CartDrawer({ open, onOpenChange }) {
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/50 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none" />
         <Dialog.Popup className="fixed inset-y-0 right-0 z-50 flex w-full flex-col bg-brand-linen text-brand-charcoal shadow-2xl outline-none transition-transform duration-200 ease-out data-ending-style:translate-x-full data-starting-style:translate-x-full motion-reduce:transition-none sm:max-w-[575px]">
-          <header className="grid h-16 shrink-0 grid-cols-[2.75rem_1fr_2.75rem] items-center bg-brand-charcoal px-2 text-off-white lg:h-[99px] lg:px-4">
+          <header className="grid h-14 shrink-0 grid-cols-[2.75rem_1fr_2.75rem] items-center bg-brand-charcoal px-2 text-off-white lg:h-[76px] lg:px-4">
             {step === "checkout" ? (
               <button
                 type="button"
@@ -66,17 +66,17 @@ export function CartDrawer({ open, onOpenChange }) {
                 onClick={() => setStep("cart")}
                 className="inline-flex size-11 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow"
               >
-                <ChevronLeft className="size-7 lg:size-9" strokeWidth={1.75} aria-hidden="true" />
+                <ChevronLeft className="size-6 lg:size-8" strokeWidth={1.75} aria-hidden="true" />
               </button>
             ) : (
               <Dialog.Close
                 aria-label="Fechar carrinho"
                 className="inline-flex size-11 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow"
               >
-                <ChevronLeft className="size-7 lg:size-9" strokeWidth={1.75} aria-hidden="true" />
+                <ChevronLeft className="size-6 lg:size-8" strokeWidth={1.75} aria-hidden="true" />
               </Dialog.Close>
             )}
-            <Dialog.Title className="text-center font-heading text-xl font-semibold lg:text-[3.75rem] lg:leading-none">
+            <Dialog.Title className="text-center font-heading text-lg font-semibold lg:text-[2.25rem] lg:leading-none">
               {title}
             </Dialog.Title>
           </header>

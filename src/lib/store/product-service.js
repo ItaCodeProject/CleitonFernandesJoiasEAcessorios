@@ -1,38 +1,61 @@
 import "server-only";
 
-import { and, asc, count, desc, eq, ilike, or } from "drizzle-orm";
+import { createClient } from "@supabase/supabase-js";
 
-import { db } from "../../../db";
-import { products } from "../../../db/schema";
 import { isProductId } from "./product-id";
 
 export const PRODUCTS_PAGE_SIZE = 12;
 const MAX_PAGE_SIZE = 48;
 
+const PUBLIC_COLUMNS =
+  "id, code, name, description, category, price, stock, images, material, weight, hoop, warranty";
+
+// Ordenação permitida (coluna do banco + direção).
 const SORTS = {
-  recent: [desc(products.createdAt)],
-  "price-asc": [asc(products.price), asc(products.name)],
-  "price-desc": [desc(products.price), asc(products.name)],
-  name: [asc(products.name)],
+  recent: [{ column: "created_at", ascending: false }],
+  "price-asc": [
+    { column: "price", ascending: true },
+    { column: "name", ascending: true },
+  ],
+  "price-desc": [
+    { column: "price", ascending: false },
+    { column: "name", ascending: true },
+  ],
+  name: [{ column: "name", ascending: true }],
 };
 
-const publicColumns = {
-  id: products.id,
-  code: products.code,
-  name: products.name,
-  description: products.description,
-  category: products.category,
-  price: products.price,
-  stock: products.stock,
-  images: products.images,
-  material: products.material,
-  weight: products.weight,
-  hoop: products.hoop,
-  warranty: products.warranty,
-};
+let supabaseClient;
+
+function getSupabase() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url || !anonKey) {
+    throw new Error(
+      "Supabase não configurado: defina NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY."
+    );
+  }
+
+  // Client público (papel anon), sem sessão: a loja só lê produtos publicados.
+  supabaseClient ??= createClient(url, anonKey, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+  });
+
+  return supabaseClient;
+}
 
 function escapeLike(text) {
   return text.replace(/[\\%_]/g, (char) => `\\${char}`);
+}
+
+/** Valor seguro para um filtro PostgREST (ex.: name.ilike."%anel%"). */
+function filterValue(text) {
+  const escaped = escapeLike(text).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  return `"${escaped}"`;
 }
 
 function readParam(searchParams, key) {
@@ -66,32 +89,45 @@ function toProduct(row) {
   };
 }
 
-export async function listProducts(query = parseProductQuery()) {
-  const filters = [eq(products.status, true)];
+function applyFilters(query, { q, category }) {
+  let next = query.eq("status", true);
 
-  if (query.category) filters.push(eq(products.category, query.category));
+  if (category) next = next.eq("category", category);
 
-  if (query.q) {
-    const term = `%${escapeLike(query.q)}%`;
-    filters.push(or(ilike(products.name, term), ilike(products.code, term)));
+  if (q) {
+    const term = filterValue(`%${q}%`);
+    next = next.or(`name.ilike.${term},code.ilike.${term}`);
   }
 
-  const where = and(...filters);
+  return next;
+}
 
-  const [{ total }] = await db.select({ total: count() }).from(products).where(where);
+export async function listProducts(query = parseProductQuery()) {
+  const supabase = getSupabase();
+
+  const { count, error: countError } = await applyFilters(
+    supabase.from("products").select("id", { count: "exact", head: true }),
+    query
+  );
+
+  if (countError) throw countError;
+
+  const total = count ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / query.pageSize));
   const page = Math.min(query.page, totalPages);
+  const from = (page - 1) * query.pageSize;
 
-  const rows = await db
-    .select(publicColumns)
-    .from(products)
-    .where(where)
-    .orderBy(...SORTS[query.sort], asc(products.id))
-    .limit(query.pageSize)
-    .offset((page - 1) * query.pageSize);
+  let dataQuery = applyFilters(supabase.from("products").select(PUBLIC_COLUMNS), query);
+
+  for (const { column, ascending } of [...SORTS[query.sort], { column: "id", ascending: true }]) {
+    dataQuery = dataQuery.order(column, { ascending });
+  }
+
+  const { data, error } = await dataQuery.range(from, from + query.pageSize - 1);
+  if (error) throw error;
 
   return {
-    items: rows.map(toProduct),
+    items: (data ?? []).map(toProduct),
     total,
     page,
     totalPages,
@@ -102,21 +138,54 @@ export async function listProducts(query = parseProductQuery()) {
 export async function getProductById(id) {
   if (!isProductId(id)) return null;
 
-  const [row] = await db
-    .select(publicColumns)
-    .from(products)
-    .where(and(eq(products.id, id), eq(products.status, true)))
-    .limit(1);
+  const { data, error } = await getSupabase()
+    .from("products")
+    .select(PUBLIC_COLUMNS)
+    .eq("id", id)
+    .eq("status", true)
+    .maybeSingle();
 
-  return row ? toProduct(row) : null;
+  if (error) throw error;
+
+  return data ? toProduct(data) : null;
+}
+
+/** Categorias publicadas com a foto da primeira peça de cada uma. */
+export async function listCategoryCovers() {
+  const { data, error } = await getSupabase()
+    .from("products")
+    .select("category, name, images")
+    .eq("status", true)
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: true });
+
+  if (error) throw error;
+
+  const byCategory = new Map();
+
+  for (const row of data ?? []) {
+    const category = String(row.category ?? "").trim();
+    if (!category || byCategory.has(category)) continue;
+
+    byCategory.set(category, {
+      category,
+      image: Array.isArray(row.images) ? (row.images[0] ?? null) : null,
+      productName: row.name ?? "",
+    });
+  }
+
+  return [...byCategory.values()].sort((a, b) => a.category.localeCompare(b.category, "pt-BR"));
 }
 
 export async function listCategories() {
-  const rows = await db
-    .selectDistinct({ category: products.category })
-    .from(products)
-    .where(eq(products.status, true))
-    .orderBy(asc(products.category));
+  const { data, error } = await getSupabase()
+    .from("products")
+    .select("category")
+    .eq("status", true);
 
-  return rows.map((row) => row.category);
+  if (error) throw error;
+
+  return [...new Set((data ?? []).map((row) => row.category))].sort((a, b) =>
+    a.localeCompare(b, "pt-BR")
+  );
 }

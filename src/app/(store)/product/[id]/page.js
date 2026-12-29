@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 
 import { ProductDetails } from "@/components/store/product/product-details";
-import { StoreFooter } from "@/components/store/store-footer";
 import { StoreHeader } from "@/components/store/store-header";
 import { getStoreProduct, getWhatsappNumber } from "@/lib/store/storefront";
 
@@ -17,12 +16,11 @@ export default async function Product({ params }) {
   if (!product) notFound();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-brand-sand">
+    <div className="flex min-h-dvh flex-col bg-brand-sand lg:h-dvh lg:overflow-hidden">
       <StoreHeader title="Detalhes da peça" backHref="/catalog" />
-      <main className="flex-1">
+      <main className="flex-1 lg:min-h-0 lg:overflow-hidden">
         <ProductDetails product={product} whatsappNumber={getWhatsappNumber()} />
       </main>
-      <StoreFooter />
     </div>
   );
 }

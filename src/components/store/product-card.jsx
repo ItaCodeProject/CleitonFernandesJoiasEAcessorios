@@ -10,7 +10,7 @@ export function ProductCard({ product, whatsappNumber }) {
   const message = `Olá! Tenho interesse na peça ${name} (cód. ${code}).`;
 
   return (
-    <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-brand-ochre bg-brand-linen shadow-[0_0_8px_rgb(167_131_91/0.6)] focus-within:ring-2 focus-within:ring-ring lg:bg-brand-sand">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-xl border border-brand-ochre bg-brand-linen shadow-[0_0_8px_rgb(167_131_91/0.6)] focus-within:ring-2 focus-within:ring-ring lg:bg-brand-sand">
       <div className="relative">
         <ProductImage
           src={images?.[0]}
@@ -25,8 +25,8 @@ export function ProductCard({ product, whatsappNumber }) {
       </div>
 
       <div className="flex flex-1 flex-col p-3 lg:p-4">
-        <p className="font-outfit text-xs text-charcoal-mid lg:font-sans">Cód. {code}</p>
-        <h2 className="mt-1 font-baskerville text-[0.9375rem] leading-snug lg:font-sans lg:text-base lg:font-medium">
+        <p className="font-sans text-[0.6875rem] tracking-[0.04em] text-charcoal-mid lg:text-xs">Cód. {code}</p>
+        <h2 className="mt-1.5 font-baskerville text-[0.9375rem] leading-snug font-normal lg:text-base">
           {/* O link cobre o card inteiro; o botão fica por cima. */}
           <Link
             href={`/product/${id}`}
@@ -35,7 +35,7 @@ export function ProductCard({ product, whatsappNumber }) {
             {name}
           </Link>
         </h2>
-        <p className="mt-auto pt-1.5 font-outfit text-xl font-medium lg:font-heading lg:text-[1.375rem] lg:font-bold">
+        <p className="mt-auto pt-2 font-outfit text-lg font-medium lg:text-xl">
           {formatPrice(price)}
         </p>
         <a
@@ -43,7 +43,7 @@ export function ProductCard({ product, whatsappNumber }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Tenho interesse em ${name}, abrir WhatsApp`}
-          className="relative z-10 mt-1.5 inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-brand-yellow font-outfit text-[0.8125rem] font-semibold whitespace-nowrap transition-colors outline-none hover:bg-brand-yellow/80 focus-visible:ring-2 focus-visible:ring-ring max-[359px]:gap-1 max-[359px]:text-[0.6875rem] lg:gap-2 lg:font-sans lg:text-sm"
+          className="relative z-10 mt-2 inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-brand-yellow font-outfit text-[0.8125rem] font-medium whitespace-nowrap transition-colors outline-none hover:bg-brand-yellow/80 focus-visible:ring-2 focus-visible:ring-ring max-[359px]:gap-1 max-[359px]:text-[0.6875rem] lg:gap-2 lg:font-sans lg:text-[0.8125rem]"
         >
           <WhatsAppIcon className="size-4 shrink-0 lg:size-[1.125rem]" />
           Tenho interesse

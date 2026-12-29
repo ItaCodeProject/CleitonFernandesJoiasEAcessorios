@@ -16,7 +16,7 @@ export default function Home() {
         <CategoryStrip />
         <section
           aria-labelledby="destaques-titulo"
-          className="bg-brand-sand px-4 pt-4 pb-8 lg:bg-brand-linen lg:px-[120px] lg:pt-10 lg:pb-12"
+          className="bg-brand-sand px-4 pt-6 pb-10 lg:bg-brand-linen lg:px-[120px] lg:pt-12 lg:pb-16"
         >
           <FeaturedHeader />
           <Suspense
