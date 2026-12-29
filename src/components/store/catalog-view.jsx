@@ -17,8 +17,8 @@ import {
 const toolbarButtonClassName =
   "h-9 rounded-lg bg-brand-ochre text-sm font-medium shadow-[0_0_6px_rgb(167_131_91/0.7)] outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-export function CatalogView({ products }) {
-  const [filters, setFilters] = useState(INITIAL_FILTERS);
+export function CatalogView({ products, initialFilters = INITIAL_FILTERS, whatsappNumber }) {
+  const [filters, setFilters] = useState(initialFilters);
   const [page, setPage] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const resultsRef = useRef(null);
@@ -115,7 +115,7 @@ export function CatalogView({ products }) {
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:gap-6 xl:grid-cols-4">
               {visible.map((product) => (
                 <li key={product.id}>
-                  <ProductCard product={product} />
+                  <ProductCard product={product} whatsappNumber={whatsappNumber} />
                 </li>
               ))}
             </ul>

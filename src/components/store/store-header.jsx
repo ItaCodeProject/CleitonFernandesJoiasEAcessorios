@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ChevronLeft, ShoppingBag } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
+
+import { CartButton } from "@/components/store/cart/cart-button";
 
 /** Cabeçalho das páginas internas da loja: voltar, título e carrinho. */
 export function StoreHeader({ title, backHref = "/" }) {
@@ -15,15 +17,7 @@ export function StoreHeader({ title, backHref = "/" }) {
       <h1 className="text-center font-heading text-xl font-semibold lg:text-[3.75rem] lg:leading-none">
         {title}
       </h1>
-      {/* TODO: abrir o carrinho e mostrar a quantidade quando a tela de carrinho existir. */}
-      <button
-        type="button"
-        disabled
-        aria-label="Carrinho (em breve)"
-        className="inline-flex size-11 items-center justify-center"
-      >
-        <ShoppingBag className="size-6 lg:size-9" strokeWidth={1.5} aria-hidden="true" />
-      </button>
+      <CartButton iconClassName="lg:size-9" />
     </header>
   );
 }

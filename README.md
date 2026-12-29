@@ -29,6 +29,7 @@
     │   │
     │   ├── layout.js            // Define o layout principal compartilhado entre as páginas.
     │   ├── page.js              // Define a página inicial da aplicação (/).
+    │   ├── proxy.js             // Protege as rotas /admin e renova a sessão do Supabase Auth.
     │   │
     │   └── product             // Agrupa as páginas relacionadas aos produtos.
     │       └── [id]            // Define uma rota dinâmica para cada produto (/product/:id).
@@ -41,7 +42,9 @@
     └── lib                     // Armazena configurações de bibliotecas e funções auxiliares.
         ├── supabase            // Agrupa as configurações de integração com o Supabase.
         │   ├── client.js       // Configura o cliente Supabase para utilização no navegador.
-        │   └── server.js       // Configura o cliente Supabase para utilização no servidor.
+        │   ├── server.js       // Configura o cliente Supabase para utilização no servidor.
+        │   ├── admin-access.js // Regra que define quem é admin (app_metadata.role === "admin").
+        │   └── auth.js         // getAdminUser / requireAdmin (validação da sessão no servidor).
         │
         └── utils.js            // Armazena funções utilitárias reutilizáveis na aplicação.
 ```
@@ -103,6 +106,18 @@ WHATSAPP_NUMBER=
 ```
 
 `WHATSAPP_NUMBER` é o número da loja que recebe os pedidos, com DDI e DDD (ex.: `5533999999999`).
+
+### Autenticação do admin (Supabase Auth)
+
+O login do painel usa o **Supabase Auth** (`signInWithPassword`). O cadastro público não é exposto pela aplicação: o usuário admin deve ser criado manualmente no painel do Supabase em **Authentication → Users → Add user** (com o e-mail confirmado). Recomenda-se também desativar o cadastro público em **Authentication → Sign In / Providers → Allow new users to sign up**.
+
+Para autorizar o acesso ao painel, defina `app_metadata.role = "admin"` no usuário do Supabase Auth. Usuários autenticados sem essa role são desconectados e não conseguem acessar as rotas `/admin/*`.
+
+Proteção das rotas:
+
+- O `src/proxy.js` valida a sessão em todas as rotas `/admin/*`: sem um admin autenticado, redireciona para `/admin/login`; um admin logado que acessa `/admin/login` é enviado para `/admin/stock`.
+- O layout do painel (`src/app/admin/(painel)/layout.js`), as server actions de produtos e a rota de exportação CSV (`/admin/stock/export`) revalidam a sessão no servidor.
+- O logout encerra a sessão no Supabase e volta para `/admin/login`.
 
 Para criar as tabelas no banco:
 
