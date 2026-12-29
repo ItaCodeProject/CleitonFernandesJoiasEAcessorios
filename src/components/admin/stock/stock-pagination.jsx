@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { buildStockHref } from "@/lib/admin/stock-url";
+import { buildStockSearch } from "@/lib/admin/stock-url";
 import { cn } from "@/lib/utils";
 
-/** [1, "…", 4, 5, 6, "…", 63] */
+/** Monta os itens da paginação: [1, "…", 4, 5, 6, "…", 63] */
 function getPageItems(page, totalPages) {
   if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
   const pages = [...new Set([1, totalPages, page - 1, page, page + 1])]
@@ -21,9 +21,11 @@ function getPageItems(page, totalPages) {
 const item =
   "inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg px-2 text-sm font-medium tabular-nums transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-/** Paginação do estoque. Só aparece quando há mais de uma página. */
-export function StockPagination({ query, page, totalPages }) {
+/** Paginação do estoque e das vendas. */
+export function StockPagination({ query, page, totalPages, basePath = "/admin/stock" }) {
   if (totalPages <= 1) return null;
+
+  const buildHref = (current, updates) => `${basePath}${buildStockSearch(current, updates)}`;
 
   const edge = (target, disabled, label, children) =>
     disabled ? (
@@ -31,7 +33,7 @@ export function StockPagination({ query, page, totalPages }) {
         {children}
       </span>
     ) : (
-      <Link href={buildStockHref(query, { page: target })} scroll={false} aria-label={label} className={cn(item, "hover:bg-brand-sand/60")}>
+      <Link href={buildHref(query, { page: target })} scroll={false} aria-label={label} className={cn(item, "hover:bg-brand-sand/60")}>
         {children}
       </Link>
     );
@@ -52,7 +54,7 @@ export function StockPagination({ query, page, totalPages }) {
               {p === page ? (
                 <span aria-current="page" className={cn(item, "bg-brand-charcoal text-brand-yellow")}>{p}</span>
               ) : (
-                <Link href={buildStockHref(query, { page: p })} scroll={false} aria-label={`Página ${p}`} className={cn(item, "hover:bg-brand-sand/60")}>
+                <Link href={buildHref(query, { page: p })} scroll={false} aria-label={`Página ${p}`} className={cn(item, "hover:bg-brand-sand/60")}>
                   {p}
                 </Link>
               )}

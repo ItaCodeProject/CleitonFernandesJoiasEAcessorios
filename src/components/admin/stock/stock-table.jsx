@@ -1,11 +1,11 @@
-import { formatPrice } from "@/lib/admin/format";
+import { formatCents } from "@/lib/admin/format";
 import { getStockStatus } from "@/lib/admin/stock-constants";
 import { EditLink } from "./edit-link";
 import { PartThumb } from "./part-thumb";
 
 const th = "px-3 py-3 text-left text-sm font-bold text-light-gray";
 
-/** Tabela do desktop (a partir de lg). */
+/** Tabela de peças (desktop). */
 export function StockTable({ items }) {
   return (
     <div className="hidden overflow-x-auto rounded-[14px] border border-brand-ochre bg-card shadow-[2px_2px_5px_0.6px_var(--color-brand-ochre)] lg:block">
@@ -20,8 +20,7 @@ export function StockTable({ items }) {
             <th scope="col" className={th}>Código</th>
             <th scope="col" className={`${th} hidden xl:table-cell`}>Categoria</th>
             <th scope="col" className={th}>Preço</th>
-            <th scope="col" className={th}>Estoque</th>
-            <th scope="col" className={th}>Situação</th>
+            <th scope="col" className={th}>Quantidade</th>
             <th scope="col" className="w-16 py-3 pr-5 pl-3">
               <span className="sr-only">Ações</span>
             </th>
@@ -29,24 +28,24 @@ export function StockTable({ items }) {
         </thead>
         <tbody className="divide-y-[1.5px] divide-brand-ochre text-sm">
           {items.map((item) => {
-            const status = getStockStatus(item.quantity);
+            const status = getStockStatus(item.stock);
             return (
               <tr key={item.id}>
                 <td className="py-2.5 pr-3 pl-5">
-                  <PartThumb photo={item.photos?.[0]} className="size-10 rounded-lg" iconClassName="size-[18px]" />
+                  <PartThumb photo={item.images?.[0]} className="size-10 rounded-lg" iconClassName="size-[18px]" />
                 </td>
-                <td className="px-3 py-2.5 font-medium">{item.name}</td>
+                <td className="px-3 py-2.5 font-medium wrap-anywhere">{item.name}</td>
                 <td className="px-3 py-2.5 whitespace-nowrap">{item.code}</td>
                 <td className="hidden px-3 py-2.5 xl:table-cell">{item.category}</td>
                 <td className="px-3 py-2.5 whitespace-nowrap tabular-nums">
-                  {formatPrice(item.price)}
+                  {formatCents(item.price)}
                 </td>
-                <td className="px-3 py-2.5 whitespace-nowrap tabular-nums">{item.quantity} un.</td>
                 <td className="px-3 py-2.5">
                   <span
-                    className={`inline-block rounded-lg px-2.5 py-[5px] text-xs font-semibold whitespace-nowrap ${status.className}`}
+                    className={`inline-block rounded-lg px-2.5 py-[5px] text-xs font-semibold whitespace-nowrap tabular-nums ${status.className}`}
                   >
-                    {status.label}
+                    <span className="sr-only">{status.label}: </span>
+                    {item.stock} un.
                   </span>
                 </td>
                 <td className="py-2.5 pr-4 pl-3">

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "a1000001-0000-4000-8000-000000000001",
+    "code": "PRD-0001",
+    "name": "Anel Clássico Dourado",
+    "description": "Anel minimalista com acabamento polido e design clássico.",
+    "category": "Anéis",
+    "price": 8990,
+    "stock": 15,
+    "status": true,
+    "created_at": "2026-12-19T12:00:00Z",
+    "updated_at": "2026-12-19T12:00:00Z",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0573/8309/2415/products/H7479d6a66003460282f420199d5022d8N.jpg?v=1671373455"
+    ],
+    "material": "Ouro 18k",
+    "weight": 3,
+    "hoop": "Aro 18",
+    "warranty": "90 dias"
+  },
+  {
+    "id": "a1000002-0000-4000-8000-000000000002",
+    "code": "PRD-0002",
+    "name": "Brinco Argola Dourada",
+    "description": "Par de brincos argola com acabamento liso e fecho articulado.",
+    "category": "Brincos",
+    "price": 12990,
+    "stock": 20,
+    "status": true,
+    "created_at": "2026-12-19T12:00:00Z",
+    "updated_at": "2026-12-19T12:00:00Z",
+    "images": [
+      "https://montecarlo.vtexassets.com/arquivos/ids/285711/NIM030984_3.jpg?v=638183088175630000"
+    ],
+    "material": "Ouro 18k",
+    "weight": 4,
+    "hoop": "25 mm",
+    "warranty": "90 dias"
+  },
+  {
+    "id": "a1000003-0000-4000-8000-000000000003",
+    "code": "PRD-0003",
+    "name": "Pulseira Imperador",
+    "description": "Pulseira de elos com acabamento dourado e fecho gaveta.",
+    "category": "Pulseiras",
+    "price": 18990,
+    "stock": 8,
+    "status": true,
+    "created_at": "2026-12-19T12:00:00Z",
+    "updated_at": "2026-12-19T12:00:00Z",
+    "images": [
+      "https://pancadajoias.com.br/cdn/shop/files/magnific_photo-retouching-and-prof_2956457102.png?v=1778693041&width=928"
+    ],
+    "material": "Banhado a ouro 18k",
+    "weight": 12,
+    "hoop": "21 cm",
+    "warranty": "90 dias"
+  },
+  {
+    "id": "a1000004-0000-4000-8000-000000000004",
+    "code": "PRD-0004",
+    "name": "Colar Ponto de Luz",
+    "description": "Colar delicado com pingente de zircônia central.",
+    "category": "Colares",
+    "price": 15990,
+    "stock": 12,
+    "status": true,
+    "created_at": "2026-12-19T12:00:00Z",
+    "updated_at": "2026-12-19T12:00:00Z",
+    "images": [
+      "https://cdn.sistemawbuy.com.br/arquivos/020b00e4d39977caa0f06c6c844db8d3/produtos/6a188e593889a/colar-ponto-de-luz-0-8-cm-ouro-fundo-6a450ae5d65d1.jpg"
+    ],
+    "material": "Banhado a ouro 18k",
+    "weight": 3,
+    "hoop": "45 cm",
+    "warranty": "90 dias"
+  },
+  {
+    "id": "a1000005-0000-4000-8000-000000000005",
+    "code": "PRD-0005",
+    "name": "Brinco Argola Cravejada",
+    "description": "Brinco de prata com detalhes em pedras de zircônia.",
+    "category": "Brincos",
+    "price": 13990,
+    "stock": 10,
+    "status": true,
+    "created_at": "2026-12-19T12:00:00Z",
+    "updated_at": "2026-12-19T12:00:00Z",
+    "images": [
+      "https://montecarlo.vtexassets.com/arquivos/ids/686514/NIM035649_1.jpg?v=638477689987500000"
+    ],
+    "material": "Prata 925 e zircônia",
+    "weight": 5,
+    "hoop": "15 mm",
+    "warranty": "90 dias"
+  },
+  {
+    "id": "a1000006-0000-4000-8000-000000000006",
+    "code": "PRD-0006",
+    "name": "Tornozeleira Três Esferas",
+    "description": "Tornozeleira delicada com três esferas polidas.",
+    "category": "Tornozeleiras",
+    "price": 7990,
+    "stock": 14,
+    "status": true,
+    "created_at": "2026-12-19T12:00:00Z",
+    "updated_at": "2026-12-19T12:00:00Z",
+    "images": [
+      "https://cdn.awsli.com.br/2500x2500/1161/1161199/produto/399972527/1c1ff62b-94c6-4e98-91a8-19f6ee60011e-n6ftlyirxp.PNG"
+    ],
+    "material": "Prata 925",
+    "weight": 2,
+    "hoop": "22 cm + extensor",
+    "warranty": "90 dias"
+  },
+  {
+    "id": "a1000007-0000-4000-8000-000000000007",
+    "code": "PRD-0007",
+    "name": "Pulseira Rabo de Rato",
+    "description": "Pulseira de corrente fina com acabamento polido.",
+    "category": "Pulseiras",
+    "price": 9990,
+    "stock": 18,
+    "status": true,
+    "created_at": "2026-12-19T12:00:00Z",
+    "updated_at": "2026-12-19T12:00:00Z",
+    "images": [
+      "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lvth9j0oeqek2c"
+    ],
+    "material": "Prata 925",
+    "weight": 4,
+    "hoop": "18,5 cm",
+    "warranty": "90 dias"
+  },
+  {
+    "id": "a1000008-0000-4000-8000-000000000008",
+    "code": "PRD-0008",
+    "name": "Colar Redondo Cravejado",
+    "description": "Colar de prata com pingente redondo cravejado de pedras.",
+    "category": "Colares",
+    "price": 17990,
+    "stock": 7,
+    "status": true,
+    "created_at": "2026-12-19T12:00:00Z",
+    "updated_at": "2026-12-19T12:00:00Z",
+    "images": [
+      "https://images.tcdn.com.br/img/img_prod/754400/corrente_de_prata_925_com_pingente_redondo_cravejado_22688_2_5b19c39647a5ca7b45829717a9b68933.jpeg"
+    ],
+    "material": "Prata 925 e zircônia",
+    "weight": 3,
+    "hoop": "45 cm",
+    "warranty": "90 dias"
+  },
+  {
+    "id": "a1000009-0000-4000-8000-000000000009",
+    "code": "PRD-0009",
+    "name": "Pingente Coração",
+    "description": "Pingente de coração com acabamento polido e visual delicado.",
+    "category": "Pingentes",
+    "price": 6990,
+    "stock": 22,
+    "status": true,
+    "created_at": "2026-12-19T12:00:00Z",
+    "updated_at": "2026-12-19T12:00:00Z",
+    "images": [
+      "https://atacadodepratascombr.bwimg.com.br/atacadodepratascombr/produtos/pingente-coracao-1768671541.6729.jpg"
+    ],
+    "material": "Prata 925",
+    "weight": 2,
+    "hoop": null,
+    "warranty": "90 dias"
+  },
+  {
+    "id": "a1000010-0000-4000-8000-000000000010",
+    "code": "PRD-0010",
+    "name": "Brinco Ponto de Luz",
+    "description": "Par de brincos com zircônia redonda e acabamento brilhante.",
+    "category": "Brincos",
+    "price": 5990,
+    "stock": 25,
+    "status": true,
+    "created_at": "2026-12-19T12:00:00Z",
+    "updated_at": "2026-12-19T12:00:00Z",
+    "images": [
+      "https://images.tcdn.com.br/img/img_prod/698628/brinco_ponto_de_luz_6_mm_com_zircnia_em_prata_925_1_20260710165156_2b301bc7de4d.jpg"
+    ],
+    "material": "Prata 925 e zircônia",
+    "weight": 1,
+    "hoop": "6 mm",
+    "warranty": "90 dias"
+  }
+]

@@ -1,12 +1,7 @@
-/**
- * Filtros do estoque ficam na URL: /admin/stock?q=&filter=&page=
- *  - q: busca por nome ou código
- *  - filter: "low" | "out" | "cat:<categoria>" (mesmos valores dos chips)
- *  - page: página (começa em 1)
- */
+/** Monta os filtros do estoque na URL: ?q=&filter=&page= */
 export function buildStockSearch(current, updates = {}) {
   const next = { q: "", filter: "", page: 1, ...current, ...updates };
-  // Mudou busca ou filtro: volta para a primeira página.
+  // Volta para a primeira página ao mudar busca ou filtro.
   if (!("page" in updates)) next.page = 1;
 
   const params = new URLSearchParams();
@@ -16,8 +11,4 @@ export function buildStockSearch(current, updates = {}) {
 
   const qs = params.toString();
   return qs ? `?${qs}` : "";
-}
-
-export function buildStockHref(current, updates) {
-  return `/admin/stock${buildStockSearch(current, updates)}`;
 }

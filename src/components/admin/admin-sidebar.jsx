@@ -4,7 +4,7 @@ import { AdminNav } from "./admin-nav";
 import { BrandLogo } from "./brand-logo";
 import { LogoutButton } from "./logout-button";
 
-/** Menu lateral fixo do desktop (a partir de lg). No mobile vira o drawer do MobileHeader. */
+/** Menu lateral do desktop. */
 export function AdminSidebar() {
   return (
     <aside className="sticky top-0 hidden h-dvh flex-col gap-8 overflow-y-auto bg-sidebar px-6 pt-8 pb-6 text-sidebar-foreground lg:flex">
