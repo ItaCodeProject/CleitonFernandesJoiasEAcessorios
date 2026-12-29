@@ -4,9 +4,7 @@ import { useProductsStore } from "@/components/admin/products-store";
 import { formatNumber } from "@/lib/admin/format";
 import { summarizeProducts } from "@/lib/admin/stock-query";
 
-/**
- * Indicadores do topo. Desktop: 4 cartões. Mobile: 3 cartões (sem "Em estoque").
- */
+/** Indicadores do topo do estoque. */
 export function StockSummary() {
   const { items } = useProductsStore();
   const summary = summarizeProducts(items);

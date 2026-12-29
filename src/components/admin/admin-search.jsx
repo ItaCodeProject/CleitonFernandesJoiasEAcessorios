@@ -5,11 +5,7 @@ import { usePathname } from "next/navigation";
 
 const AdminSearchContext = createContext(null);
 
-/**
- * Liga a lupa do topo mobile ao campo de busca da página.
- * Guarda só se o campo está aberto; o texto buscado fica na URL (?q=).
- * Ao trocar de página, volta a fechado.
- */
+/** Controla se o campo de busca do mobile está aberto. */
 export function AdminSearchProvider({ children }) {
   const pathname = usePathname();
   const [state, setState] = useState({ path: pathname, open: false });

@@ -4,13 +4,14 @@ import { AdminSearchProvider } from "@/components/admin/admin-search";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { MobileHeader } from "@/components/admin/mobile-header";
 import { ProductsStoreProvider } from "@/components/admin/products-store";
+import { SalesStoreProvider } from "@/components/admin/sales-store";
 
-// Casca do painel: menu lateral (desktop) ou barra + drawer (mobile).
-// TODO(supabase): proteger estas rotas verificando a sessão (ex.: em proxy.js)
-// e redirecionando para /admin/login quando não houver usuário autenticado.
+// Estrutura do painel: menu lateral no desktop, barra superior no mobile.
+// TODO: proteger estas rotas verificando a sessão.
 export default function PainelLayout({ children }) {
   return (
     <ProductsStoreProvider>
+    <SalesStoreProvider>
     <div className="min-h-dvh bg-card lg:grid lg:grid-cols-[16.25rem_minmax(0,1fr)] lg:bg-background">
       <a
         href="#conteudo"
@@ -30,6 +31,7 @@ export default function PainelLayout({ children }) {
         </AdminSearchProvider>
       </Suspense>
     </div>
+    </SalesStoreProvider>
     </ProductsStoreProvider>
   );
 }

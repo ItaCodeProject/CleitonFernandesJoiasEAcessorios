@@ -1,7 +1,7 @@
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
-/** Rótulo + campo + mensagem de erro (padrão do Figma: rótulo, 6px, campo). */
+/** Rótulo, campo e mensagem de erro. */
 export function FormField({ id, label, error, className, children }) {
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>

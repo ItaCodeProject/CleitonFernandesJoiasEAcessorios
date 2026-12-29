@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Campo de texto de várias linhas, com o mesmo visual do <Input>. */
+/** Campo de texto de várias linhas. */
 function Textarea({ className, ...props }) {
   return (
     <textarea

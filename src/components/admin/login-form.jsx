@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { CircleAlert, Eye, EyeOff, LoaderCircle } from "lucide-react";
 
 import { login } from "@/app/admin/actions";
+import { useFocusFirstError } from "@/components/admin/use-focus-first-error";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +14,7 @@ export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showRecoveryHint, setShowRecoveryHint] = useState(false);
   const { fieldErrors = {}, error } = state;
+  const formRef = useFocusFirstError(state.fieldErrors);
 
   return (
     <div className="w-full max-w-md lg:rounded-2xl lg:border lg:border-brand-ochre/40 lg:bg-card lg:p-10 lg:shadow-[0_8px_24px_-8px_rgb(167_131_91/0.55)]">
@@ -23,7 +25,7 @@ export function LoginForm() {
         Entrar
       </h1>
 
-      <form action={formAction} noValidate className="mt-8 flex flex-col gap-5">
+      <form ref={formRef} action={formAction} noValidate className="mt-8 flex flex-col gap-5">
         {error ? (
           <div
             role="alert"
@@ -90,7 +92,7 @@ export function LoginForm() {
         </div>
 
         <div className="-mt-1 flex flex-col items-end gap-2">
-          {/* TODO: recuperação de senha (Supabase resetPasswordForEmail) fica para outra sprint. */}
+          {/* TODO: recuperação de senha. */}
           <button
             type="button"
             onClick={() => setShowRecoveryHint((v) => !v)}
