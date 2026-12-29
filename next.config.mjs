@@ -3,6 +3,10 @@ const nextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    serverActions: {
+      // Até 5 fotos de 10 MB no formulário de peça (produtos).
+      bodySizeLimit: "55mb",
+    },
   },
   cacheComponents: true,
   partialPrefetching: true,

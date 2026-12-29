@@ -17,6 +17,7 @@ import { paginateProducts } from "@/lib/admin/stock-query";
 import { SaleDetails } from "./sale-details";
 import { SaleEditForm } from "./sale-edit-form";
 import { SalesList } from "./sales-list";
+import { SalesLoadError } from "./sales-load-error";
 import { SalesTable } from "./sales-table";
 
 const filterOptions = [
@@ -28,19 +29,29 @@ const closedModal = { open: false, mode: "details", id: null };
 
 /** Tela de vendas: totais, filtros, lista e modais. */
 export function SalesScreen() {
-  const { sales, notice, clearNotice } = useSalesStore();
+  const { sales, notice, clearNotice, loadError } = useSalesStore();
   const query = parseSalesQuery(useSearchParams());
-  const { items, total, page, totalPages } = paginateProducts(filterSales(sales, query), query.page);
-  const counts = countByStatus(sales);
 
   // Modal aberto (detalhes ou edição) e venda selecionada.
   const [modal, setModal] = useState(closedModal);
-  const sale = sales.find((item) => item.id === modal.id);
-  const openModal = (mode, id) => setModal({ open: true, mode, id });
-  const closeModal = () => setModal((current) => ({ ...current, open: false }));
 
   // Fecha o modal ao sair da tela.
   useLayoutEffect(() => () => setModal(closedModal), []);
+
+  if (loadError) {
+    return (
+      <>
+        <Notice notice={notice} onClose={clearNotice} />
+        <SalesLoadError code={loadError.code} />
+      </>
+    );
+  }
+
+  const { items, total, page, totalPages } = paginateProducts(filterSales(sales, query), query.page);
+  const counts = countByStatus(sales);
+  const sale = sales.find((item) => item.id === modal.id);
+  const openModal = (mode, id) => setModal({ open: true, mode, id });
+  const closeModal = () => setModal((current) => ({ ...current, open: false }));
 
   return (
     <>

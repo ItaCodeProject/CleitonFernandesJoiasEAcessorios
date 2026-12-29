@@ -2,6 +2,7 @@
 
 import { startTransition, useActionState } from "react";
 
+import { saveSaleAction } from "@/app/admin/sale-actions";
 import { buttonBase } from "@/components/admin/products/button-styles";
 import { FormField, errorProps } from "@/components/admin/products/form-field";
 import { SaveButton } from "@/components/admin/save-button";
@@ -13,35 +14,42 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { formatCents, formatPhone } from "@/lib/admin/format";
 import { SALE_STATUS_LIST } from "@/lib/admin/sales-constants";
-import { SALE_LIMITS, validateSale } from "@/lib/admin/sales-rules";
+import { SALE_LIMITS } from "@/lib/admin/sales-rules";
 import { orderCode } from "@/lib/store/whatsapp";
 import { cn } from "@/lib/utils";
 
 /** Formulário de edição da situação e dos dados do cliente. */
-// TODO: salvar no banco.
 export function SaleEditForm({ sale, onSaved }) {
   const store = useSalesStore();
+  const initialValues = {
+    status: sale.status,
+    customerName: sale.customerName,
+    customerPhone: formatPhone(sale.customerPhone),
+    shippingAddress: sale.shippingAddress ?? "",
+    notes: sale.notes ?? "",
+  };
 
   async function save(_prevState, formData) {
-    const { values, fieldErrors, data } = validateSale(formData);
-    if (!data) return { values, fieldErrors };
+    const result = await saveSaleAction(formData);
+    if (!result.ok) {
+      return {
+        values: result.values ?? initialValues,
+        fieldErrors: result.fieldErrors ?? {},
+        error: result.error ?? "",
+      };
+    }
 
-    await new Promise((resolve) => setTimeout(resolve, 400)); // simula a rede
-    store.update(sale.id, data);
+    store.update(sale.id, result.sale);
     onSaved();
-    return { values };
+    return { values: result.values ?? initialValues, fieldErrors: {}, error: "" };
   }
 
   const [state, formAction, pending] = useActionState(save, {
-    values: {
-      status: sale.status,
-      customerName: sale.customerName,
-      customerPhone: formatPhone(sale.customerPhone),
-      shippingAddress: sale.shippingAddress ?? "",
-      notes: sale.notes ?? "",
-    },
+    values: initialValues,
+    fieldErrors: {},
+    error: "",
   });
-  const { values, fieldErrors = {} } = state;
+  const { values, fieldErrors = {}, error = "" } = state;
   const formRef = useFocusFirstError(state.fieldErrors);
 
   // Envia o formulário mantendo os valores quando há erro.
@@ -53,6 +61,7 @@ export function SaleEditForm({ sale, onSaved }) {
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
+      <input type="hidden" name="id" value={sale.id} />
       <DialogHeader>
         <DialogTitle>Editar venda</DialogTitle>
         <DialogDescription>
@@ -61,6 +70,15 @@ export function SaleEditForm({ sale, onSaved }) {
       </DialogHeader>
 
       <DialogBody className="flex flex-col gap-4">
+        {error ? (
+          <p
+            role="alert"
+            className="rounded-xl bg-destructive/10 px-3.5 py-2.5 text-sm font-medium text-destructive"
+          >
+            {error}
+          </p>
+        ) : null}
+
         <FormField id="status" label="Situação" error={fieldErrors.status}>
           <NativeSelect
             id="status"

@@ -1,11 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Camera, ImageIcon, ImageOff, Plus, X } from "lucide-react";
 
-import { releasePhotos } from "@/components/admin/products-store";
 import { Input } from "@/components/ui/input";
-import { IMAGE_FILE_TYPES, MAX_IMAGES, addImageLink, pickImageFiles } from "@/lib/admin/product-rules";
+import {
+  FILE_TOKEN_PREFIX,
+  IMAGE_FILE_TYPES,
+  MAX_IMAGES,
+  addImageLink,
+  pickImageFiles,
+} from "@/lib/admin/product-rules";
 import { cn } from "@/lib/utils";
 import { buttonBase } from "./button-styles";
 import { errorProps } from "./form-field";
@@ -13,39 +18,67 @@ import { errorProps } from "./form-field";
 // Tamanho das miniaturas.
 const tile = "size-[100px] shrink-0 lg:size-[66px] xl:size-[88px]";
 
-/** Seleção de fotos da peça por link ou por arquivo, com miniaturas. */
-// TODO: enviar as fotos para o Supabase Storage ao salvar.
-export function PhotoPicker({ defaultImages = [], error: submitError, onFilesAdded }) {
-  const [images, setImages] = useState(defaultImages);
+/**
+ * Seleção de fotos da peça por link ou por arquivo, com miniaturas.
+ * Links vão direto para `images`; arquivos viram o marcador `file:<id>`
+ * e são enviados ao Supabase Storage ao salvar o formulário.
+ */
+export function PhotoPicker({ defaultImages = [], error: submitError, onFileAdded, onFileRemoved }) {
+  const [entries, setEntries] = useState(() =>
+    defaultImages.map((url) => ({ token: url, preview: url, isFile: false }))
+  );
   const [link, setLink] = useState("");
   const [addError, setAddError] = useState("");
-  const [broken, setBroken] = useState([]); // links que não abriram
+  const [broken, setBroken] = useState([]); // tokens que não abriram
 
-  const error = addError || (link ? submitError : "");
-  const vazias = Math.max(0, 2 - images.length);
+  const error = addError || submitError || "";
+  const vazias = Math.max(0, 2 - entries.length);
+
+  // Libera as prévias em memória (blob:) quando as fotos saem da tela.
+  const entriesRef = useRef(entries);
+  useEffect(() => {
+    entriesRef.current = entries;
+  }, [entries]);
+  useEffect(
+    () => () => {
+      for (const entry of entriesRef.current) {
+        if (entry.isFile) URL.revokeObjectURL(entry.preview);
+      }
+    },
+    []
+  );
 
   function add() {
-    const result = addImageLink(images, link);
+    const result = addImageLink(entries.map((entry) => entry.token), link);
     setAddError(result.error ?? "");
     if (result.error) return;
-    setImages(result.images);
+    setEntries((current) => [...current, { token: result.images.at(-1), preview: result.images.at(-1), isFile: false }]);
     setLink("");
   }
 
   function addFiles(event) {
-    const { accepted, error: fileError } = pickImageFiles(Array.from(event.target.files), images.length);
+    const { accepted, error: fileError } = pickImageFiles(Array.from(event.target.files), entries.length);
     event.target.value = ""; // permite escolher a mesma foto de novo
     setAddError(fileError);
-    const urls = accepted.map((file) => URL.createObjectURL(file));
-    setImages([...images, ...urls]);
-    onFilesAdded(urls);
+    if (accepted.length === 0) return;
+
+    const added = accepted.map((file) => {
+      const token = `${FILE_TOKEN_PREFIX}${crypto.randomUUID()}`;
+      onFileAdded?.(token, file);
+      return { token, preview: URL.createObjectURL(file), isFile: true };
+    });
+    setEntries((current) => [...current, ...added]);
   }
 
-  function remove(url) {
-    // Libera da memória a foto que não faz parte da peça salva.
-    releasePhotos([url], defaultImages);
-    setImages(images.filter((item) => item !== url));
-    setBroken(broken.filter((item) => item !== url));
+  function remove(token) {
+    const entry = entries.find((item) => item.token === token);
+    if (!entry) return;
+    if (entry.isFile) {
+      URL.revokeObjectURL(entry.preview);
+      onFileRemoved?.(token);
+    }
+    setEntries((current) => current.filter((item) => item.token !== token));
+    setBroken((current) => current.filter((item) => item !== token));
     setAddError("");
   }
 
@@ -93,7 +126,7 @@ export function PhotoPicker({ defaultImages = [], error: submitError, onFilesAdd
       ) : null}
 
       <div className="flex gap-2 overflow-x-auto pb-1">
-        {images.length < MAX_IMAGES ? (
+        {entries.length < MAX_IMAGES ? (
           <label
             className={`${tile} flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-brand-ochre bg-background text-xs font-medium transition-colors focus-within:border-ring focus-within:bg-muted hover:bg-muted`}
           >
@@ -109,10 +142,10 @@ export function PhotoPicker({ defaultImages = [], error: submitError, onFilesAdd
             />
           </label>
         ) : null}
-        {images.map((url, index) => (
-          <div key={url} className={`${tile} relative overflow-hidden rounded-lg bg-photo`}>
-            <input type="hidden" name="images" value={url} />
-            {broken.includes(url) ? (
+        {entries.map((entry, index) => (
+          <div key={entry.token} className={`${tile} relative overflow-hidden rounded-lg bg-photo`}>
+            <input type="hidden" name="images" value={entry.token} />
+            {broken.includes(entry.token) ? (
               <div className="flex size-full flex-col items-center justify-center gap-1 text-destructive">
                 <ImageOff className="size-6 lg:size-5" strokeWidth={1.5} aria-hidden="true" />
                 <span className="text-[11px] font-medium">Não abriu</span>
@@ -120,16 +153,16 @@ export function PhotoPicker({ defaultImages = [], error: submitError, onFilesAdd
             ) : (
               // eslint-disable-next-line @next/next/no-img-element -- links de qualquer domínio
               <img
-                src={url}
+                src={entry.preview}
                 alt={`Foto ${index + 1}`}
                 referrerPolicy="no-referrer"
-                onError={() => setBroken((current) => [...current, url])}
+                onError={() => setBroken((current) => [...current, entry.token])}
                 className="size-full object-cover"
               />
             )}
             <button
               type="button"
-              onClick={() => remove(url)}
+              onClick={() => remove(entry.token)}
               aria-label={`Remover foto ${index + 1}`}
               className="absolute top-1 right-1 inline-flex size-7 items-center justify-center rounded-full bg-brand-charcoal/80 text-white outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow lg:size-6"
             >

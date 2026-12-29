@@ -125,6 +125,23 @@ Para criar as tabelas no banco:
 npx drizzle-kit push
 ```
 
+### CRUD de produtos no Supabase
+
+O painel (`/admin/stock`, cadastro e edição de peças) lê e grava a tabela `products` do Supabase usando a sessão do admin autenticado.
+
+- Leitura: todas as peças, inclusive as não publicadas.
+- Escrita (criar, editar, excluir): feita pelo servidor (Server Actions) com a sessão do admin.
+- Fotos por arquivo: enviadas ao Supabase Storage no bucket público `products`; fotos por link continuam sendo salvas como URL.
+
+### Vendas no Supabase
+
+O painel (`/admin/sales` e a aba de vendas dos relatórios) lê as tabelas `orders` e `order_items` do Supabase. A edição de uma venda (situação e dados do cliente) é salva por Server Action com a sessão do admin; os itens e o total do pedido não são alterados nessa tela.
+
+- Leitura e edição: somente admin (`app_metadata.role = "admin"`), via RLS.
+- Os pedidos criados pela loja em `POST /api/orders` são gravados pelo Drizzle ORM (`DATABASE_URL`).
+
+Rode o script `supabase/setup.sql` uma vez no **SQL Editor** do Supabase para liberar as permissões e políticas do admin (`app_metadata.role = "admin"`) nas tabelas `products`, `orders` e `order_items` e criar o bucket `products`.
+
 > Solicite os valores das variáveis ao
 > responsável pelo projeto. Nunca compartilhe
 > credenciais ou envie arquivos `.env.local`

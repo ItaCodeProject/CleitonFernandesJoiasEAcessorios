@@ -7,7 +7,7 @@ export const LOW_STOCK_THRESHOLD = 2;
 export const PAGE_SIZE = 20;
 
 /** Categorias dos filtros e do formulário de peça, em ordem alfabética. */
-export const PRODUCT_CATEGORIES = ["Anéis", "Brincos", "Colares", "Pingentes", "Pulseiras", "Relógios", "Tornozeleiras"];
+export const PRODUCT_CATEGORIES = ["Anéis", "Brincos", "Brincos infantis", "Colares", "Pingentes", "Pulseiras", "Relógios", "Tornozeleiras"];
 
 const STATUS = {
   inStock: { key: "inStock", label: "Em estoque", className: "bg-ok-soft text-ok-strong" },

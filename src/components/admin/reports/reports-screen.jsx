@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Download } from "lucide-react";
 
-import { useProductsStore } from "@/components/admin/products-store";
-import { useSalesStore } from "@/components/admin/sales-store";
+import { DataLoadError } from "@/components/admin/data-load-error";
+import { SalesLoadError } from "@/components/admin/sales/sales-load-error";
 import { NativeSelect } from "@/components/ui/native-select";
 import { downloadCsv } from "@/lib/admin/download";
 import { PERIODS, REPORT_TABS, buildReportHref, filterByPeriod, parseReportQuery } from "@/lib/admin/report-query";
@@ -16,18 +16,23 @@ import { cn } from "@/lib/utils";
 import { ProductsReport } from "./products-report";
 import { SalesReport } from "./sales-report";
 
-/** Tela de relatórios de produtos e de vendas. */
-export function ReportsScreen() {
+/** Tela de relatórios de produtos e de vendas (dados reais do Supabase). */
+export function ReportsScreen({
+  products = [],
+  productsLoadError = null,
+  sales: allSales = [],
+  salesLoadError = null,
+}) {
   const router = useRouter();
   const query = parseReportQuery(useSearchParams());
-  const { items: products } = useProductsStore();
-  const { sales: allSales } = useSalesStore();
   const [now] = useState(() => new Date());
 
   const isSales = query.tab === "sales";
+  const exportUnavailable = isSales ? Boolean(salesLoadError) : Boolean(productsLoadError);
   const sales = filterByPeriod(allSales, query.period, now);
 
   function handleExport() {
+    if (exportUnavailable) return;
     if (isSales) downloadCsv(buildSalesCsv(filterSales(sales, { q: "", filter: "" })), csvFilename("vendas"));
     else downloadCsv(buildStockCsv(products), csvFilename("produtos"));
   }
@@ -75,8 +80,9 @@ export function ReportsScreen() {
         <button
           type="button"
           onClick={handleExport}
+          disabled={exportUnavailable}
           className={cn(
-            "inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-brand-charcoal px-4 text-sm font-semibold whitespace-nowrap text-light-gray transition-colors outline-none hover:bg-black focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:ml-auto sm:flex-none lg:px-[22px]",
+            "inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-brand-charcoal px-4 text-sm font-semibold whitespace-nowrap text-light-gray transition-colors outline-none hover:bg-black focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 sm:ml-auto sm:flex-none lg:px-[22px]",
             !isSales && "flex-1"
           )}
         >
@@ -87,7 +93,22 @@ export function ReportsScreen() {
         </button>
       </div>
 
-      {isSales ? <SalesReport sales={sales} period={query.period} now={now} /> : <ProductsReport products={products} />}
+      {isSales ? (
+        salesLoadError ? (
+          <SalesLoadError code={salesLoadError.code} retryHref="/admin/reports?tab=sales" />
+        ) : (
+          <SalesReport sales={sales} period={query.period} now={now} />
+        )
+      ) : productsLoadError ? (
+        <DataLoadError
+          title="Não foi possível carregar os produtos"
+          description="O usuário admin ainda não tem permissão para ler a tabela products no Supabase. Rode o script supabase/setup.sql no SQL Editor do Supabase e tente novamente."
+          code={productsLoadError.code}
+          retryHref="/admin/reports"
+        />
+      ) : (
+        <ProductsReport products={products} />
+      )}
     </>
   );
 }

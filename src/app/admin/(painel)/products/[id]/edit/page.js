@@ -2,14 +2,32 @@ import { Suspense } from "react";
 
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { EditProductScreen } from "@/components/admin/products/edit-product-screen";
+import { getAdminProductById } from "@/lib/admin/product-service";
 import { PRODUCT_CATEGORIES } from "@/lib/admin/stock-constants";
 
 export const metadata = { title: "Editar peça" };
 
-// TODO: buscar a peça no banco.
+// Busca a peça no Supabase a cada acesso (o formulário usa os dados salvos).
 async function Form({ params }) {
   const { id } = await params;
-  return <EditProductScreen key={id} id={id} categories={PRODUCT_CATEGORIES} />;
+
+  let product = null;
+  let loadFailed = false;
+  try {
+    product = await getAdminProductById(id);
+  } catch (error) {
+    console.error("[admin/products] buscar peça", error);
+    loadFailed = true;
+  }
+
+  return (
+    <EditProductScreen
+      key={id}
+      product={product}
+      loadFailed={loadFailed}
+      categories={PRODUCT_CATEGORIES}
+    />
+  );
 }
 
 export default function EditProduct({ params }) {

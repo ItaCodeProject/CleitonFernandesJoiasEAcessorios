@@ -1,13 +1,17 @@
 // Regras do cadastro de peça.
 
-/** 2 a 4 letras, hífen e de 1 a 6 números. Ex.: AN-01, AN-0231, PRD-0001 */
-const CODE_REGEX = /^[A-Z]{2,4}-\d{1,6}$/;
+/** 1 a 4 letras, hífen ou ponto e de 1 a 6 números. Ex.: AN-01, PRD-0001, A.001 */
+const CODE_REGEX = /^[A-Z]{1,4}[-.]\d{1,6}$/;
 
 export const MAX_IMAGES = 5;
 
 /** Fotos enviadas por arquivo. SVG fica de fora porque pode conter código. */
 export const IMAGE_FILE_TYPES = ["image/jpeg", "image/png", "image/webp"];
-const MAX_IMAGE_FILE_MB = 10;
+export const MAX_IMAGE_FILE_MB = 10;
+
+/** Marcador de foto por arquivo no formulário; o arquivo em si vai no FormData. */
+export const FILE_TOKEN_PREFIX = "file:";
+const FILE_TOKEN_REGEX = /^file:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Tamanho máximo dos textos. */
 export const PRODUCT_LIMITS = { name: 120, material: 60, hoop: 60, warranty: 60, description: 1000 };
@@ -33,9 +37,9 @@ function isImageLink(url) {
   return /^https:\/\//i.test(url) && URL.canParse(url);
 }
 
-/** Link https ou foto escolhida por arquivo (endereço blob: criado pelo navegador). */
+/** Link https ou foto escolhida por arquivo (marcador `file:<id>`). */
 function isImageUrl(url) {
-  return isImageLink(url) || url.startsWith("blob:");
+  return isImageLink(url) || FILE_TOKEN_REGEX.test(url);
 }
 
 /** Separa os arquivos aceitos como foto, respeitando o limite. Retorna { accepted, error }. */
@@ -83,7 +87,7 @@ export function validateProduct(formData, categories) {
   const fieldErrors = {};
   if (!values.name) fieldErrors.name = "Informe o nome da peça.";
   if (!values.code) fieldErrors.code = "Informe o código.";
-  else if (!CODE_REGEX.test(values.code)) fieldErrors.code = "Use letras, hífen e números. Ex.: AN-01.";
+  else if (!CODE_REGEX.test(values.code)) fieldErrors.code = "Use letras, hífen ou ponto e números. Ex.: AN-01 ou A.001.";
   if (!categories.includes(values.category)) fieldErrors.category = "Escolha uma categoria.";
 
   for (const [key, max] of Object.entries(PRODUCT_LIMITS)) {
@@ -129,10 +133,13 @@ export function validateProduct(formData, categories) {
       stock,
       weight,
       images,
-      description: values.description || null,
-      material: values.material || null,
-      hoop: values.hoop || null,
-      warranty: values.warranty || null,
+      // A tabela remota tem estas colunas como NOT NULL; envia valores neutros
+      // em vez de null para não violar a constraint (peso 0 = não informado).
+      description: values.description || "",
+      material: values.material || "",
+      hoop: values.hoop || "",
+      warranty: values.warranty || "",
+      weight: weight ?? 0,
     },
   };
 }

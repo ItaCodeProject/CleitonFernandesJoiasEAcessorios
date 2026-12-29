@@ -2,30 +2,29 @@
 
 import { createContext, useContext, useMemo, useState } from "react";
 
-import mockSales from "@/lib/admin/orders.json";
-
 const SalesStoreContext = createContext(null);
 
-/** Guarda as vendas em memória no navegador. */
-// TODO: ler e salvar no banco.
-export function SalesStoreProvider({ children }) {
-  const [sales, setSales] = useState(mockSales);
+/** Vendas carregadas do Supabase (pelo layout do painel) e aviso de edição. */
+export function SalesStoreProvider({ initialSales = [], loadError = null, children }) {
+  const [sales, setSales] = useState(initialSales);
   const [notice, setNotice] = useState(null);
 
   const value = useMemo(
     () => ({
       sales,
+      loadError,
       notice,
       clearNotice: () => setNotice(null),
 
-      update(id, data) {
+      update(id, changes) {
+        // Os itens do pedido não são editados nesta tela; preserva os já carregados.
         setSales((current) =>
-          current.map((sale) => (sale.id === id ? { ...sale, ...data, updatedAt: new Date().toISOString() } : sale))
+          current.map((sale) => (sale.id === id ? { ...sale, ...changes, items: sale.items } : sale))
         );
-        setNotice({ id: Date.now(), text: `Venda de ${data.customerName} atualizada.` });
+        setNotice({ id: Date.now(), text: `Venda de ${changes.customerName} atualizada.` });
       },
     }),
-    [sales, notice]
+    [sales, notice, loadError]
   );
 
   return <SalesStoreContext.Provider value={value}>{children}</SalesStoreContext.Provider>;

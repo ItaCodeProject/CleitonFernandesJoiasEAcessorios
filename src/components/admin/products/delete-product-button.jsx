@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { LoaderCircle, Trash2 } from "lucide-react";
 
+import { deleteProductAction } from "@/app/admin/product-actions";
 import { useProductsStore } from "@/components/admin/products-store";
 import {
   AlertDialog,
@@ -17,7 +18,6 @@ import { cn } from "@/lib/utils";
 import { buttonBase } from "./button-styles";
 
 /** Botão de excluir peça com caixa de confirmação. */
-// TODO: excluir a peça no banco.
 export function DeleteProductButton({ product, className }) {
   const router = useRouter();
   const store = useProductsStore();
@@ -28,13 +28,13 @@ export function DeleteProductButton({ product, className }) {
   function handleDelete() {
     setError("");
     startTransition(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 400)); // simula a rede
-      if (!store.getById(product.id)) {
-        setError("Esta peça não existe mais.");
+      const result = await deleteProductAction(product.id);
+      if (!result.ok) {
+        setError(result.error);
         return;
       }
-      router.push("/admin/stock");
       store.remove(product.id);
+      router.push("/admin/stock");
     });
   }
 
