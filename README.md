@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Cleiton Fernandes — Joias e Acessórios
 
 ## Tecnologias utilizadas
@@ -161,6 +160,3 @@ Após a inicialização, acesse:
 ```text
 http://localhost:3000
 ```
-=======
-# CleitonFernandesJoiasEAcessorios
->>>>>>> main
