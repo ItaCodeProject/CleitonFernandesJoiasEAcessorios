@@ -10,7 +10,7 @@ export function StoreFooter() {
   return (
     <footer className="bg-brand-charcoal px-4 py-8 text-off-white lg:px-[120px] lg:py-14">
       <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-start lg:justify-between">
-        <StoreLogo />
+        <StoreLogo className="size-40 lg:size-48" />
 
         <div className="flex flex-col items-start gap-3 text-[0.9375rem]">
           <h2 className="text-xs font-semibold tracking-[0.15em] text-brand-yellow uppercase">

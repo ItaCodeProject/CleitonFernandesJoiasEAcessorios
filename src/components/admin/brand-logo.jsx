@@ -1,45 +1,24 @@
-import { Gem } from "lucide-react";
+import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 
 const sizes = {
-  md: { gem: "size-5", name: "text-[1.9rem]", serifName: "text-[1.75rem]", tag: "text-[0.5625rem]" },
-  lg: { gem: "size-7", name: "text-6xl", serifName: "text-5xl", tag: "text-xs" },
+  md: "size-40",
+  lg: "size-72",
 };
 
-/** Logo da marca em texto, nas variantes manuscrita (script) e itálica (serif). */
-export function BrandLogo({ variant = "script", size = "md", className }) {
-  const s = sizes[size];
+/** Logo oficial da marca. O tamanho vem da prop `size`. */
+export function BrandLogo({ size = "md", className }) {
   return (
-    <span
-      role="img"
-      aria-label="Cleiton Fernandes, joias e acessórios"
-      className={cn(
-        "inline-flex flex-col items-center text-center leading-none text-brand-linen",
-        className
-      )}
-    >
-      <Gem aria-hidden="true" strokeWidth={1.75} className={cn("text-brand-yellow", s.gem)} />
-      <span
-        aria-hidden="true"
-        className={cn(
-          "mt-1.5",
-          variant === "script"
-            ? cn("font-script", s.name)
-            : cn("font-heading font-bold text-white italic", s.serifName)
-        )}
-      >
-        Cleiton Fernandes
-      </span>
-      <span
-        aria-hidden="true"
-        className={cn(
-          "mt-2 font-medium tracking-[0.3em] text-brand-yellow uppercase",
-          s.tag
-        )}
-      >
-        Joias e acessórios
-      </span>
+    <span className={cn("inline-flex aspect-square shrink-0 items-center justify-center", sizes[size], className)}>
+      <Image
+        src="/images/home/logo.svg"
+        alt="Cleiton Fernandes, joias e acessórios"
+        width={1084}
+        height={1084}
+        unoptimized
+        className="size-full object-contain"
+      />
     </span>
   );
 }
