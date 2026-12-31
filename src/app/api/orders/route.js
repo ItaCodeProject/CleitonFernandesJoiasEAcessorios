@@ -2,6 +2,28 @@ import { validateOrderInput } from "@/lib/store/order-input";
 import { OrderError, createOrder } from "@/lib/store/order-service";
 import { getStoreWhatsappNumber, orderCode } from "@/lib/store/whatsapp";
 
+/** Serializa erros do Supabase (PostgrestError não tem propriedades enumeráveis). */
+function logOrderError(context, error) {
+  if (!error || typeof error === "string") {
+    console.error(`[api/orders] ${context}`, error);
+    return;
+  }
+
+  console.error(
+    `[api/orders] ${context}`,
+    JSON.stringify({
+      name: error.name,
+      message: error.message,
+      code: error.code,
+      details: error.details,
+      hint: error.hint,
+      status: error.status,
+      statusCode: error.statusCode,
+      cause: error.cause ? (error.cause.message ?? String(error.cause)) : undefined,
+    })
+  );
+}
+
 export async function POST(request) {
   let body;
   try {
@@ -35,7 +57,7 @@ export async function POST(request) {
     if (error instanceof OrderError) {
       return Response.json({ error: error.message, ...error.details }, { status: 409 });
     }
-    console.error("[api/orders]", error);
+    logOrderError("criar pedido", error);
     return Response.json({ error: "Não foi possível enviar o pedido agora." }, { status: 500 });
   }
 }
