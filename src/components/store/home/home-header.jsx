@@ -15,18 +15,18 @@ export function HomeHeader() {
           sua peça e fale direto com o
           vendedor
         </p>
-        <div className='grid grid-cols-[2.75rem_1fr_2.75rem] items-center gap-4 px-2 py-2 lg:grid-cols-[auto_1fr_auto] lg:gap-10 lg:px-12 lg:pt-2 lg:pb-2.5'>
+        <div className='grid grid-cols-[2.75rem_1fr_2.75rem] items-center gap-4 px-2 py-2 lg:grid-cols-[auto_1fr_auto] lg:gap-10 lg:px-12 lg:pt-1 lg:pb-1'>
           <div className='lg:hidden'>
             <MobileMenu />
           </div>
           <Link
             href='/'
             aria-label='Cleiton Fernandes, página inicial'
-            className='justify-self-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow'>
+            className='flex justify-self-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-brand-charcoal'>
             <StoreLogo
-              nameClassName='text-[1.5rem] lg:text-[1.625rem]'
-              gemClassName='size-5'
-              taglineClassName='mt-1.5 text-[0.5625rem] tracking-[0.18em]'
+              alt=''
+              preload
+              className='size-20 lg:size-28'
             />
           </Link>
           <SearchForm
@@ -38,7 +38,10 @@ export function HomeHeader() {
         </div>
       </div>
       <div className='bg-brand-linen px-4 py-2 lg:hidden'>
-        <SearchForm placeholder='Buscar por nome ou código da peça' inputClassName='h-10 text-sm' />
+        <SearchForm
+          placeholder='Buscar por nome ou código da peça'
+          inputClassName='h-10 text-sm'
+        />
       </div>
     </header>
   );
